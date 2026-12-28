@@ -53,9 +53,9 @@ struct LoginScreen: View {
     private var card: some View {
         VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: 4) {
-                Text(step == .code ? "输入验证码" : step == .qr ? "扫码登录" : "登录抖音").font(.title2.bold()).contentTransition(.opacity)
+                Text(step == .code ? String(localized: "输入验证码") : step == .qr ? String(localized: "扫码登录") : String(localized: "登录抖音")).font(.title2.bold()).contentTransition(.opacity)
                 Spacer()
-                Button(step == .qr ? "手机号登录" : "扫码登录", systemImage: step == .qr ? "iphone" : "qrcode") { go(step == .qr ? .phone : .qr) }
+                Button(step == .qr ? String(localized: "手机号登录") : String(localized: "扫码登录"), systemImage: step == .qr ? "iphone" : "qrcode") { go(step == .qr ? .phone : .qr) }
                     .labelStyle(.iconOnly).font(.system(size: 19, weight: .medium)).buttonStyle(.plain)
                     .contentTransition(.symbolEffect(.replace))
                     .frame(width: 44, height: 44).contentShape(.rect).padding(.trailing, -10)
@@ -111,12 +111,12 @@ struct LoginScreen: View {
             HStack(alignment: .firstTextBaseline) {
                 Button("+86 \(phone)") { go(.phone) }.foregroundStyle(.secondary).monospacedDigit().accessibilityHint("修改手机号")
                 Spacer()
-                Button(session.countdown > 0 ? "\(session.countdown) 秒后重发" : "重新发送") { session.sendCode(to: phone) }
+                Button(session.countdown > 0 ? String(localized: "\(session.countdown) 秒后重发") : String(localized: "重新发送")) { session.sendCode(to: phone) }
                     .monospacedDigit().disabled(session.countdown > 0)
                     .foregroundStyle(session.countdown > 0 ? .tertiary : .primary)
             }
             .font(.footnote.weight(.medium)).buttonStyle(.plain)
-            if session.isSignedIn { note(nil, "登录成功") } else if let m = session.message { note(m, "") } else if session.isSaving { note(nil, "登录成功") } else if session.isBusy { note(nil, "正在登录") }
+            if session.isSignedIn { note(nil, String(localized: "登录成功")) } else if let m = session.message { note(m, "") } else if session.isSaving { note(nil, String(localized: "登录成功")) } else if session.isBusy { note(nil, String(localized: "正在登录")) }
         }
         .padding(.top, 14)
     }
@@ -142,7 +142,7 @@ struct LoginScreen: View {
             .buttonStyle(.plain)
             // 用 disabled 会把整块压灰
             .allowsHitTesting(!isScanned)
-            .accessibilityLabel(isScanned ? "已扫描" : "二维码")
+            .accessibilityLabel(isScanned ? String(localized: "已扫描") : String(localized: "二维码"))
             .accessibilityHint(isScanned ? "" : "更新二维码")
             VStack(alignment: .leading, spacing: 6) {
                 Text(qrTitle).font(.subheadline.weight(isScanned ? .semibold : .regular)).contentTransition(.opacity)
@@ -166,20 +166,20 @@ struct LoginScreen: View {
     private var isScanned: Bool { session.scan != .waiting || session.isSignedIn }
 
     private var qrTitle: String {
-        if session.isSignedIn { return "登录成功" }
+        if session.isSignedIn { return String(localized: "登录成功") }
         return switch session.scan {
-        case .waiting: session.qrNote ?? (session.isDeclined ? "登录已取消，请重新扫码" : "用另一台设备的抖音扫码")
-        case .scanned: "已扫描"
-        case .confirmed: session.isSaving ? "登录成功" : "正在登录"
+        case .waiting: session.qrNote ?? (session.isDeclined ? String(localized: "登录已取消，请重新扫码") : String(localized: "用另一台设备的抖音扫码"))
+        case .scanned: String(localized: "已扫描")
+        case .confirmed: session.isSaving ? String(localized: "登录成功") : String(localized: "正在登录")
         }
     }
 
     private var qrDetail: String {
-        if session.isSignedIn { return "正在更新推荐" }
+        if session.isSignedIn { return String(localized: "正在更新推荐") }
         return switch session.scan {
-        case .waiting: session.isRefreshingQR ? "正在更新" : "点二维码刷新"
-        case .scanned(let device): "在\(device.isEmpty || device == "扫码设备" ? "扫码的设备" : " \(device) ")上确认登录"
-        case .confirmed: session.isSaving ? "正在登录" : "已在手机上确认"
+        case .waiting: session.isRefreshingQR ? String(localized: "正在更新") : String(localized: "点二维码刷新")
+        case .scanned(let device): device.isEmpty || device == "扫码设备" ? String(localized: "在扫码的设备上确认登录") : String(localized: "在 \(device) 上确认登录")
+        case .confirmed: session.isSaving ? String(localized: "正在登录") : String(localized: "已在手机上确认")
         }
     }
 

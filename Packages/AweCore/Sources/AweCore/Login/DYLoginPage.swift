@@ -111,7 +111,7 @@ final class DYLoginPage: NSObject, ObservableObject, WKNavigationDelegate {
         message = nil
         // 网页已经跳走（多半已登录）：不再往登录页塞点击，直接核对登录态
         guard ready else {
-            message = "正在加载，请稍后再试"
+            message = L("正在加载，请稍后再试")
             Task { await confirmLogin() }
             return
         }
@@ -159,7 +159,7 @@ final class DYLoginPage: NSObject, ObservableObject, WKNavigationDelegate {
                 try? await Task.sleep(for: .seconds(15))
                 guard let self, self.refreshingQR, generation == self.pageGeneration else { return }
                 self.refreshingQR = false
-                self.qrStatus = "二维码更新失败，请重试"
+                self.qrStatus = L("二维码更新失败，请重试")
             }
         }
         run(Self.base + #"""
@@ -286,7 +286,7 @@ final class DYLoginPage: NSObject, ObservableObject, WKNavigationDelegate {
         else if web.url?.path.hasPrefix("/login_page") != true {
             // 跳走了但没登录上：回登录页，告诉用户再试
             busy = false
-            message = "登录失败，请重新获取验证码"
+            message = L("登录失败，请重新获取验证码")
             web.load(URLRequest(url: Self.url))
         }
     }

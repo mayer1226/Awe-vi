@@ -44,11 +44,11 @@ public struct Streak: Codable, Hashable, Sendable {
                 self.init(text: days, level: ext["a:consecutive_level"] ?? "normal", relation: "normal")
                 return
             }
-            if gap < 5 * 86400 { self.init(text: gap < 2 * 86400 ? days : "重燃中", level: "gray", relation: "normal"); return }
+            if gap < 5 * 86400 { self.init(text: gap < 2 * 86400 ? days : L("重燃中"), level: "gray", relation: "normal"); return }
         }
         // 刚成为好友
         let q = (ext["a:consecutive_chat_pre"] ?? "").split(separator: ":").map(String.init)
         guard q.count == 3, q[0] == "newFriend", t <= Double(q[1]) ?? 0 else { return nil }
-        self.init(text: "新朋友", level: "newFriend", relation: "normal")
+        self.init(text: L("新朋友"), level: "newFriend", relation: "normal")
     }
 }

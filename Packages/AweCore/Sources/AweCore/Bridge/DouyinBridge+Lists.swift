@@ -76,11 +76,11 @@ enum DYCollectSub: String, CaseIterable, Identifiable {
     var id: String { rawValue }
     var title: String {
         switch self {
-        case .folders: "我的收藏夹"
-        case .video: "视频"
-        case .music: "音乐"
-        case .mix: "合集"
-        case .series: "短剧"
+        case .folders: L("我的收藏夹")
+        case .video: L("视频")
+        case .music: L("音乐")
+        case .mix: L("合集")
+        case .series: L("短剧")
         }
     }
 }
@@ -95,12 +95,12 @@ enum DYListKind: String, CaseIterable, Identifiable {
     var isWorks: Bool { self == .post || self == .secret }
     var title: String {
         switch self {
-        case .post: "作品"
-        case .secret: "私密作品"
-        case .like: "喜欢"
-        case .collect: "收藏"
-        case .history: "历史"
-        case .later: "稍后再看"
+        case .post: L("作品")
+        case .secret: L("私密作品")
+        case .like: L("喜欢")
+        case .collect: L("收藏")
+        case .history: L("历史")
+        case .later: L("稍后再看")
         }
     }
 }
@@ -130,15 +130,15 @@ extension DouyinBridge {
         }
         let p = try JSONDecoder().decode(DYListPage.self, from: d)
         if p.code == 8 || p.code == 2483 || (p.msg ?? "").contains("未登录") || (p.msg ?? "").contains("请先登录") {
-            throw DYError.bad(js == Self.searchJS ? DYSearchGate.loginRequiredMessage : "抖音未登录：请在「我的」中登录后重试")
+            throw DYError.bad(js == Self.searchJS ? DYSearchGate.loginRequiredMessage : L("抖音未登录：请在「我的」中登录后重试"))
         }
         if js == Self.searchJS, p.status < 0 {
-            throw DYError.bad(p.status == -2 || p.status == -3 ? "搜索请求超时，请稍后重试" : "搜索连接失败，请稍后重试")
+            throw DYError.bad(p.status == -2 || p.status == -3 ? L("搜索请求超时，请稍后重试") : L("搜索连接失败，请稍后重试"))
         }
         guard p.status == 200 else { throw DYError.blocked("HTTP \(p.status)") }
         if js == Self.searchJS, let m = p.msg, m.hasPrefix("DIAG ") { DYLiveModel.log("DDSEARCH tab=video empty \(m)") }
         if js == Self.searchJS, let code = p.code, code != 0 {
-            let message = p.msg.flatMap { $0.isEmpty ? nil : $0 } ?? "搜索暂不可用（\(code)）"
+            let message = p.msg.flatMap { $0.isEmpty ? nil : $0 } ?? L("搜索暂不可用（\(code)）")
             throw DYError.bad(message)
         }
         return (p.items, p.cursor, p.hasMore)
@@ -157,18 +157,18 @@ extension DouyinBridge {
         if let u = r.user, !u.secUid.isEmpty { return u }
         // 只有抖音明确回了「未登录」才说未登录：以前超时 / 断网 / 403 / 风控空包也报「抖音未登录」
         // 「我的」据此自动弹登录页、评论恢复页判成登录作废——隔天冷启动网络一慢，用户就以为每天都被退出了
-        if r.status < 0 { throw DYError.bad("网络连接失败，请稍后重试") }
+        if r.status < 0 { throw DYError.bad(L("网络连接失败，请稍后重试")) }
         guard r.status == 200 else { throw DYError.blocked("HTTP \(r.status)") }
         // 真未登录时抖音回 status_code 8 /「用户未登录」；既没错误码也没提示 = 被拦 / 空包，不是未登录
         if let m = r.msg, !m.isEmpty { throw DYError.bad(m) }
-        if r.code == 8 { throw DYError.bad("抖音未登录") }
+        if r.code == 8 { throw DYError.bad(L("抖音未登录")) }
         throw DYError.blocked(r.code.map { "资料接口 code=\($0)" } ?? "资料接口返回为空")
     }
 
     func userProfile(_ sec: String) async throws -> DYUser {
         let d = try await call(Self.otherJS, args: ["sec": sec])
         let r = try JSONDecoder().decode(DYUserResp.self, from: d)
-        guard let u = r.user else { throw DYError.bad(r.msg ?? "读取作者信息失败") }
+        guard let u = r.user else { throw DYError.bad(r.msg ?? L("读取作者信息失败")) }
         return u
     }
 
@@ -201,7 +201,7 @@ extension DouyinBridge {
         // 只查本地 cookie 的 sessionid：以前先打一次 selfProfile，关注页首屏白等 0.3~1 秒。
         if cursor == "0" {
             let logged = await DYLoginState.hasSession()
-            if !logged { throw DYError.bad("抖音未登录：请在「我的」中登录后重试") }
+            if !logged { throw DYError.bad(L("抖音未登录：请在「我的」中登录后重试")) }
         }
         let r = try await list(Self.followJS, ["cursor": cursor])
         return r
@@ -304,7 +304,7 @@ extension DouyinBridge {
 
     func fetchReplies(_ id: String, commentID: String, cursor: Int) async throws -> (items: [DYComment], cursor: Int, hasMore: Bool) {
         if DYNative.enabled, let p = await DYNative.replies(id, commentID: commentID, cursor: cursor) { return p }
-        if DYNative.nativeOnly { throw DYError.bad("回复加载失败") }
+        if DYNative.nativeOnly { throw DYError.bad(L("回复加载失败")) }
         let d = try await call(Self.replyJS, args: ["id": id, "cid": commentID, "cursor": String(cursor)], attempts: 1)
         let p = try JSONDecoder().decode(DYReplyPage.self, from: d)
         guard p.status == 200 else { throw DYError.blocked(p.msg ?? "HTTP \(p.status)") }
@@ -341,7 +341,7 @@ extension DouyinBridge {
             case .rejected(let code, let msg):
                 DYLiveModel.log("DDSEND comment op=\(operationID) phase=rejected via=native code=\(code)")
                 if code == 8 { throw DYLoginExpired() }
-                throw DYError.bad(msg?.isEmpty == false ? msg! : "评论发送失败（\(code)）")
+                                throw DYError.bad(msg?.isEmpty == false ? msg! : L("评论发送失败（\(code)）"))
             case .unknown:
                 DYLiveModel.log("DDSEND comment op=\(operationID) phase=reconcile via=native")
                 if let mine = await Self.firstWithin(Self.reconcileTimeout, { [weak self] in
@@ -351,7 +351,7 @@ extension DouyinBridge {
                     DYLiveModel.log("DDSEND comment op=\(operationID) phase=verified via=native")
                     return mine
                 }
-                throw DYCommentUnconfirmed(message: "可能已发送，请刷新评论查看")
+                                throw DYCommentUnconfirmed(message: L("可能已发送，请刷新评论查看"))
             case .needsVerify(let decision):
                 // 抖音风控要求身份验证（短时间评论多了常见）。先回查确认确实没收下，再弹官方验证，通过后原生再发一次
                 DYLiveModel.log("DDSEND comment op=\(operationID) phase=verify-required via=native")
@@ -372,29 +372,29 @@ extension DouyinBridge {
                         return c
                     case .rejected(let code, let msg):
                         if code == 8 { throw DYLoginExpired() }
-                        throw DYError.bad(msg?.isEmpty == false ? msg! : "评论发送失败（\(code)）")
+                        throw DYError.bad(msg?.isEmpty == false ? msg! : L("评论发送失败（\(code)）"))
                     case .needsVerify:
                         DYLiveModel.log("DDSEND comment op=\(operationID) phase=verify-again via=native")
-                        throw DYError.bad("评论发送失败，请稍后再试")
+                        throw DYError.bad(L("评论发送失败，请稍后再试"))
                     case .unknown, .notSent:
-                        throw DYCommentUnconfirmed(message: "可能已发送，请刷新评论查看")
+                        throw DYCommentUnconfirmed(message: L("可能已发送，请刷新评论查看"))
                     }
                 case .cancelled:
-                    throw DYError.bad("已取消验证")
+                    throw DYError.bad(L("已取消验证"))
                 case .failed(let why):
-                    throw DYError.bad("验证未完成：\(why)")
+                    throw DYError.bad(L("验证未完成：\(why)"))
                 }
             case .notSent(let why):
                 if DYNative.nativeOnly {
                     DYLiveModel.log("DDSEND comment op=\(operationID) phase=native-not-sent native-only why=\(why)")
-                    throw DYError.bad("评论发送失败，请稍后重试")
+                    throw DYError.bad(L("评论发送失败，请稍后重试"))
                 }
                 DYLiveModel.log("DDSEND comment op=\(operationID) phase=native-fallback-web")
             }
         }
         guard await ensureWriteReady() else {
             DYLiveModel.log("DDSEND comment op=\(operationID) phase=not-ready")
-            throw DYError.bad("评论发送失败，请稍后重试")
+            throw DYError.bad(L("评论发送失败，请稍后重试"))
         }
         // 在写入前获取本次身份；无法获取时可发一次，但不能把列表里的其他评论当作确认。
         let identity = try? await selfProfile()
@@ -411,12 +411,12 @@ extension DouyinBridge {
                                                    image: image, args: args, identity: identity, operationID: operationID, phase: "resubmit")
                 } catch is DYCommentNeedsVerify {
                     DYLiveModel.log("DDSEND comment op=\(operationID) phase=verify-again")
-                    throw DYError.bad("评论发送失败，请稍后再试")
+                    throw DYError.bad(L("评论发送失败，请稍后再试"))
                 }
             case .cancelled:
-                throw DYError.bad("已取消验证")
+                throw DYError.bad(L("已取消验证"))
             case .failed(let why):
-                throw DYError.bad("验证未完成：\(why)")
+                throw DYError.bad(L("验证未完成：\(why)"))
             }
         }
     }
@@ -430,17 +430,17 @@ extension DouyinBridge {
         do { d = try await call(Self.publishJS, args: args, attempts: 1) }
         catch {
             DYLiveModel.log("DDSEND comment op=\(operationID) phase=transport-unknown")
-            throw DYCommentUnconfirmed(message: "可能已发送，请刷新评论查看")
+                        throw DYCommentUnconfirmed(message: L("可能已发送，请刷新评论查看"))
         }
         guard let r = try? JSONDecoder().decode(DYPublishResp.self, from: d) else {
             DYLiveModel.log("DDSEND comment op=\(operationID) phase=decode-unknown")
-            throw DYCommentUnconfirmed(message: "可能已发送，请刷新评论查看")
+                        throw DYCommentUnconfirmed(message: L("可能已发送，请刷新评论查看"))
         }
         // 服务端文案、正文、账号标识与响应全文不入日志。
         DYLiveModel.log("DDSEND comment op=\(operationID) phase=response status=\(r.status) code=\(r.code.map(String.init) ?? "nil") diag=\(r.diagnostic ?? "-")")
         if r.status == -4 {
             DYLiveModel.log("DDSEND comment op=\(operationID) phase=not-ready-js")
-            throw DYError.bad("评论发送失败，请稍后重试")
+                        throw DYError.bad(L("评论发送失败，请稍后重试"))
         }
         if r.code == 8 {
             DYLiveModel.log("DDSEND comment op=\(operationID) phase=verification-required")
@@ -453,7 +453,7 @@ extension DouyinBridge {
         // 明确业务拒绝不回查为成功，也不重试写请求。
         if let code = r.code, code != 0 {
             DYLiveModel.log("DDSEND comment op=\(operationID) phase=rejected")
-            throw DYError.bad(r.msg?.isEmpty == false ? r.msg! : "评论发送失败（\(code)）")
+            throw DYError.bad(r.msg?.isEmpty == false ? r.msg! : L("评论发送失败（\(code)）"))
         }
         // 回查有总时限：读接口在风控期间可能被安全 SDK 压住十几秒，界面不能一直转圈。
         DYLiveModel.log("DDSEND comment op=\(operationID) phase=reconcile")
@@ -479,7 +479,7 @@ extension DouyinBridge {
             throw DYLoginExpired()
         }
         DYLiveModel.log("DDSEND comment op=\(operationID) phase=unknown waitedMs=\(waited)")
-        throw DYCommentUnconfirmed(message: "可能已发送，请刷新评论查看")
+                throw DYCommentUnconfirmed(message: L("可能已发送，请刷新评论查看"))
     }
 
     /// 发送后回查的总时限（秒）。超时按「结果未知」处理，不当成功、不重发。
@@ -566,9 +566,9 @@ extension DouyinBridge {
         let d = try await call(Self.danmakuPostJS, args: ["id": awemeID, "text": text, "offset": String(Int(max(0, offset) * 1000))], attempts: 1)
         let r = try JSONDecoder().decode(DYPublishResp.self, from: d)
         DYLiveModel.log("DDSEND danmaku status=\(r.status) code=\(r.code ?? -1) msg=\(r.msg ?? "-") id=\(r.danmakuID ?? "-")")
-        if r.code == 8 { throw DYError.bad("抖音未登录") }
+        if r.code == 8 { throw DYError.bad(L("抖音未登录")) }
         guard r.status == 200, (r.code ?? 0) == 0 else {
-            throw DYError.bad(r.msg?.isEmpty == false ? r.msg! : "发送失败（HTTP \(r.status) / \(r.code ?? -1)）")
+            throw DYError.bad(r.msg?.isEmpty == false ? r.msg! : L("发送失败（HTTP \(r.status) / \(r.code ?? -1)）"))
         }
         return r.danmakuID ?? UUID().uuidString
     }

@@ -13,7 +13,7 @@ struct UpdateRow: View {
             isChecking = true
             Task {
                 defer { isChecking = false }
-                do { if let r = try await updater.check() { router.open(.update(r)) } else { router.say("已是最新版本") } } catch { router.say(error.localizedDescription) }
+                do { if let r = try await updater.check() { router.open(.update(r)) } else { router.say(String(localized: "已是最新版本")) } } catch { router.say(error.localizedDescription) }
             }
         } label: {
             HStack(spacing: 6) {
@@ -61,7 +61,7 @@ struct UpdateScreen: View {
         .onAppear { Updater.shared.markSeen() }
     }
 
-    private func label(_ t: String) -> some View { Text(t).fontWeight(.semibold).frame(maxWidth: .infinity).frame(height: 34) }
+    private func label(_ t: LocalizedStringKey) -> some View { Text(t).fontWeight(.semibold).frame(maxWidth: .infinity).frame(height: 34) }
 
     private var lines: [String] { release.notes.split(whereSeparator: \.isNewline).map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty } }
 

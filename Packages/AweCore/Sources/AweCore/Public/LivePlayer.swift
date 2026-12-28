@@ -17,7 +17,7 @@ public final class LivePlayer {
         engine.onSize = { [weak self] in self?.size = $0 }
         engine.onState = { [weak self] s in
             self?.isWaiting = s == .waiting
-            if s == .failed { self?.error = "直播已结束或线路不可用" }
+            if s == .failed { self?.error = L("直播已结束或线路不可用") }
         }
     }
 
@@ -27,7 +27,7 @@ public final class LivePlayer {
         do {
             let r = try await AweClient.shared.resolve(room)
             try Task.checkCancellation()
-            guard !r.streams.isEmpty else { throw AweError.failed("直播已结束") }
+            guard !r.streams.isEmpty else { throw AweError.failed(L("直播已结束")) }
             AudioSession.activate()
             engine.open(r.streams)
         } catch is CancellationError {

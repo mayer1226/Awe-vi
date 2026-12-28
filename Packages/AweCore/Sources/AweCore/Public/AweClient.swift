@@ -110,7 +110,7 @@ public final class AweClient {
         do { me = Profile(try await bridge.selfProfile()) } catch {
             guard case .needsLogin = AweError.from(error) else { return }
             try await signOut(localOnly: true)
-            throw AweError.failed("凭据已失效")
+            throw AweError.failed(L("凭据已失效"))
         }
     }
 
@@ -186,7 +186,7 @@ public final class AweClient {
             } else {
                 var uid = author.uid
                 if uid == nil, let sec = author.secUid { uid = try await self.bridge.followState(sec: sec).uid }
-                guard let uid else { throw AweError.failed("作者信息加载失败") }
+                guard let uid else { throw AweError.failed(L("作者信息加载失败")) }
                 try Self.check(try await self.bridge.followUser(uid, follow: false))
                 self.bridge.rememberFollow(author.raw, followed: false)
             }
@@ -216,7 +216,7 @@ public final class AweClient {
         return try await wrap {
             var uploaded: DYImageXUploadResult?
             if let image {
-                guard let ready = await Task.detached(operation: { DYCommentImagePrep.prepare(image) }).value else { throw AweError.failed("图片无法读取") }
+                guard let ready = await Task.detached(operation: { DYCommentImagePrep.prepare(image) }).value else { throw AweError.failed(L("图片无法读取")) }
                 uploaded = try await self.bridge.uploadCommentImage(ready.data, fileName: ready.fileName, measured: ready.measured)
             }
             return Comment(try await self.bridge.publishComment(post.id, text: text, replyID: thread?.id, replyToReplyID: target?.id, image: uploaded))
@@ -255,7 +255,7 @@ public final class AweClient {
     // MARK: 主页和列表
 
     public func profile(_ author: Author) async throws -> Profile {
-        guard let sec = author.secUid else { throw AweError.failed("作者信息加载失败") }
+        guard let sec = author.secUid else { throw AweError.failed(L("作者信息加载失败")) }
         return try await wrap { Profile(try await self.bridge.userProfile(sec)) }
     }
 
@@ -265,7 +265,7 @@ public final class AweClient {
     }
 
     public func posts(of author: Author, _ cursor: String?) async throws -> Page<Post> {
-        guard let sec = author.secUid else { throw AweError.failed("作者信息加载失败") }
+        guard let sec = author.secUid else { throw AweError.failed(L("作者信息加载失败")) }
         return try await wrap { Self.page(try await self.bridge.userPosts(sec, cursor: cursor ?? "0")) }
     }
 
@@ -341,7 +341,7 @@ public final class AweClient {
     public func resolve(_ room: LiveRoom) async throws -> LiveRoom {
         guard room.streams.isEmpty else { return room }
         let r = await bridge.resolveFollowRoom(webRid: room.webRid)
-        guard let first = r.items.first else { throw AweError.failed("直播已结束") }
+        guard let first = r.items.first else { throw AweError.failed(L("直播已结束")) }
         return LiveRoom(first)
     }
 
@@ -365,14 +365,14 @@ public final class AweClient {
     /// 下到临时目录，给「保存到相册」用。图集返回多张图，视频返回一个文件
     public func download(_ post: Post) async throws -> (files: [URL], isVideo: Bool) {
         let sources = post.isGallery ? post.images : [post.raw.play.flatMap(URL.init(string:))].compactMap { $0 }
-        guard !sources.isEmpty else { throw AweError.failed("该作品无法保存") }
+        guard !sources.isEmpty else { throw AweError.failed(L("该作品无法保存")) }
         if !post.isGallery, let local = DYVideoCache.localURL(post.id) { return ([local], true) }
         var files: [URL] = []
         for (i, url) in sources.enumerated() {
             var r = URLRequest(url: url)
             DYMedia.headers.forEach { r.setValue($1, forHTTPHeaderField: $0) }
             let (tmp, resp) = try await URLSession.shared.download(for: r)
-            guard (resp as? HTTPURLResponse)?.statusCode == 200 else { throw AweError.failed("下载失败，请稍后重试") }
+            guard (resp as? HTTPURLResponse)?.statusCode == 200 else { throw AweError.failed(L("下载失败，请稍后重试")) }
             let to = FileManager.default.temporaryDirectory.appendingPathComponent("\(post.id)_\(i)." + (post.isGallery ? "img" : "mp4"))
             try? FileManager.default.removeItem(at: to)
             try FileManager.default.moveItem(at: tmp, to: to)
@@ -414,9 +414,9 @@ public final class AweClient {
         do {
             _ = try await bridge.selfProfile()
             DYLiveModel.log("DDSESSION 报未登录，但资料读得到，登录还在")
-            return AweError.failed("操作失败，请稍后再试")
+            return AweError.failed(L("操作失败，请稍后再试"))
         } catch {
-            guard case AweError.needsLogin = AweError.from(error) else { return AweError.failed("网络不稳定，请重试") }
+            guard case AweError.needsLogin = AweError.from(error) else { return AweError.failed(L("网络不稳定，请重试")) }
             DYLiveModel.log("DDSESSION 抖音已经不认这次登录")
             return AweError.needsLogin
         }

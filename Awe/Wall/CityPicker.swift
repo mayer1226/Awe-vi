@@ -50,10 +50,10 @@ struct CityMissing: View {
         case .denied, .failed:
             let isDenied = Locator.shared.state == .denied
             ContentUnavailableView {
-                Label(isDenied ? "没有定位权限" : "定位失败", systemImage: "location.slash")
+                Label(isDenied ? String(localized: "没有定位权限") : String(localized: "定位失败"), systemImage: "location.slash")
             } actions: {
                 Button("选择城市") { picks = true }.buttonStyle(.glass).background(Color.clear.sheet(isPresented: $picks) { CityPicker() })
-                Button(isDenied ? "打开设置" : "重新定位") {
+                Button(isDenied ? String(localized: "打开设置") : String(localized: "重新定位")) {
                     if isDenied { openURL(URL(string: UIApplication.openSettingsURLString)!) } else { Task { await Locator.shared.locate() } }
                 }
                 .buttonStyle(.plain).foregroundStyle(.secondary)

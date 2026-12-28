@@ -5,7 +5,7 @@ import Photos
 enum PhotoSaver {
     static func save(_ post: Post) async throws {
         guard await PHPhotoLibrary.requestAuthorization(for: .addOnly) == .authorized else {
-            throw AweError.failed("请在「设置」中允许添加照片")
+            throw AweError.failed(String(localized: "请在「设置」中允许添加照片"))
         }
         let r = try await AweClient.shared.download(post)
         try await PHPhotoLibrary.shared().performChanges {

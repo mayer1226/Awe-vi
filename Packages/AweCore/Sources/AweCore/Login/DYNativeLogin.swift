@@ -174,19 +174,20 @@ final class DYNativeLogin: ObservableObject {
         DDLog("DDNLOGIN get_qrcode http=\(r.status) cookies=\(DYCookieJar.shared.cookies.count) body=\(String(r.text.prefix(120)))")
         guard let d = r.text.data(using: .utf8),
               let o = try? JSONSerialization.jsonObject(with: d) as? [String: Any] else {
-            phase = .failed("二维码加载失败，请检查网络")
+            phase = .failed(L("二维码加载失败，请检查网络"))
             return
         }
         let data = (o["data"] as? [String: Any]) ?? o
         guard let token = data["token"] as? String, !token.isEmpty, var qr = data["qrcode"] as? String else {
             DDLog("DDNLOGIN no-token keys=\(data.keys.sorted().prefix(8))")
-            phase = .failed("取二维码失败：\((o["description"] as? String) ?? "无二维码")")
+            let reason = (o["description"] as? String) ?? L("无二维码")
+            phase = .failed(L("取二维码失败：\(reason)"))
             return
         }
         if let comma = qr.range(of: "base64,") { qr = String(qr[comma.upperBound...]) }
         guard let img = Data(base64Encoded: qr) else {
             DDLog("DDNLOGIN qr-not-base64 len=\(qr.count) head=\(String(qr.prefix(20)))")
-            phase = .failed("二维码加载失败")
+            phase = .failed(L("二维码加载失败"))
             return
         }
         DDLog("DDNLOGIN qr ok token=\(token.prefix(6))… img=\(img.count)B")
@@ -209,7 +210,7 @@ final class DYNativeLogin: ObservableObject {
                     if let exp = expiresAt, Date().timeIntervalSince(exp) > 35 {
                         polling = false
                         DDLog("DDNLOGIN scanned-timeout")
-                        phase = .failed("确认超时，请重新扫码")
+                        phase = .failed(L("确认超时，请重新扫码"))
                         return
                     }
                 } else if let exp = expiresAt, Date() > exp {
@@ -235,7 +236,7 @@ final class DYNativeLogin: ObservableObject {
                 }
                 guard let step else {
                     misses += 1
-                    if misses > 90 { polling = false; phase = .failed("二维码已过期") }
+                    if misses > 90 { polling = false; phase = .failed(L("二维码已过期")) }
                     continue
                 }
                 misses = 0
@@ -259,7 +260,7 @@ final class DYNativeLogin: ObservableObject {
                     polling = false
                     let ok = await completeLogin(redirect: redirect)
                     DDLog("DDNLOGIN complete ok=\(ok) sessionid=\(DYCookieJar.shared.value("sessionid") == nil ? "none" : "set") ticket=\(DYNativeTicket.hasTicket)")
-                    guard ok else { phase = .failed("登录未完成，请重试"); return }
+                    guard ok else { phase = .failed(L("登录未完成，请重试")); return }
                     await DYCookieJar.shared.pushToWebKit()
                     phase = .done
                     return
@@ -395,13 +396,13 @@ final class DYNativeLogin: ObservableObject {
                            body: body, followRedirect: true)
         DDLog("DDNLOGIN mfa \(path) http=\(r.status) body=\(Self.redact(String(r.text.prefix(160))))")
         guard let d = r.text.data(using: .utf8), let o = try? JSONSerialization.jsonObject(with: d) as? [String: Any] else {
-            return (false, [:], "验证服务无响应")
+            return (false, [:], L("验证服务无响应"))
         }
         let data = (o["data"] as? [String: Any]) ?? [:]
         let err = (data["error_code"] as? Int) ?? (o["error_code"] as? Int) ?? 0
         if err != 0 {
             let desc = (data["description"] as? String) ?? (o["description"] as? String) ?? ""
-            return (false, data, desc.isEmpty ? "验证失败（\(err)）" : desc)
+            return (false, data, desc.isEmpty ? L("验证失败（\(err)）") : desc)
         }
         return (true, data, "")
     }
@@ -412,7 +413,7 @@ final class DYNativeLogin: ObservableObject {
         polling = false
         pollTask?.cancel()
         let mobile = Self.maskMobile("\(Self.smsWay(data)?["mobile"] ?? "")")
-        mfaHint = mobile.isEmpty ? "正在发送验证码…" : "正在向 \(mobile) 发送验证码…"
+        mfaHint = mobile.isEmpty ? L("正在发送验证码…") : L("正在向 \(mobile) 发送验证码…")
         mfaError = ""
         phase = .mfa
         Task { await sendMfaCode() }
@@ -425,11 +426,11 @@ final class DYNativeLogin: ObservableObject {
         mfaBusy = false
         let mobile = Self.maskMobile("\(Self.smsWay(mfaData ?? [:])?["mobile"] ?? "")")
         if r.ok {
-            mfaHint = mobile.isEmpty ? "验证码已发送" : "验证码已发送至 \(mobile)"
+            mfaHint = mobile.isEmpty ? L("验证码已发送") : L("验证码已发送至 \(mobile)")
             mfaError = ""
             startCooldown()
         } else {
-            mfaHint = "验证码发送失败"
+            mfaHint = L("验证码发送失败")
             mfaError = r.desc
         }
     }
@@ -447,14 +448,14 @@ final class DYNativeLogin: ObservableObject {
     func submitMfaCode(_ code: String) async {
         let code = code.filter(\.isNumber)
         guard mfaData != nil, !mfaBusy else { return }
-        guard code.count >= 4 else { mfaError = "请输入短信验证码"; return }
+        guard code.count >= 4 else { mfaError = L("请输入短信验证码"); return }
         mfaBusy = true
         mfaError = ""
         let r = await mfaRequest("/passport/web/validate_code/", form: mfaForm(code: code))
         mfaBusy = false
         let ticket = (r.data["ticket"] as? String) ?? ((r.data["data"] as? [String: Any])?["ticket"] as? String) ?? ""
         guard r.ok, !ticket.isEmpty else {
-            mfaError = r.ok ? "登录失败，请重试" : r.desc
+            mfaError = r.ok ? L("登录失败，请重试") : r.desc
             return
         }
         DDLog("DDNLOGIN mfa validated, resume polling")
@@ -544,7 +545,7 @@ final class DYNativeLogin: ObservableObject {
                            body: body, followRedirect: false)
         DDLog("DDNLOGIN sms \(path) http=\(r.status) err=\(r.error.isEmpty ? "-" : r.error) body=\(Self.redact(String(r.text.prefix(200))))")
         guard let d = r.text.data(using: .utf8), let o = try? JSONSerialization.jsonObject(with: d) as? [String: Any] else {
-            return ([:], -1, r.status == 200 ? "登录失败，请重试" : "网络异常（\(r.status)）", r.status)
+            return ([:], -1, r.status == 200 ? L("登录失败，请重试") : L("网络异常（\(r.status)）"), r.status)
         }
         let data = (o["data"] as? [String: Any]) ?? [:]
         let code = (data["error_code"] as? Int) ?? (o["error_code"] as? Int) ?? Int("\(data["error_code"] ?? "0")") ?? 0
@@ -564,11 +565,11 @@ final class DYNativeLogin: ObservableObject {
         let r = await smsPost("/passport/web/send_code/", form: form, bindKey: false)
         smsBusy = false
         if r.code == 0, r.http == 200 {
-            smsHint = "验证码已发送至 \(Self.maskMobile(phone))"
+            smsHint = L("验证码已发送至 \(Self.maskMobile(phone))")
             let retry = (r.data["retry_time"] as? Int) ?? 60
             startSmsCooldown(retry)
         } else {
-            smsError = r.desc.isEmpty ? "验证码发送失败（\(r.code)）" : r.desc
+            smsError = r.desc.isEmpty ? L("验证码发送失败（\(r.code)）") : r.desc
             DDLog("DDNLOGIN sms send-fail code=\(r.code) keys=\(r.data.keys.sorted().joined(separator: ","))")
         }
     }
@@ -586,7 +587,7 @@ final class DYNativeLogin: ObservableObject {
     func smsLogin(phone: String, code: String) async {
         let phone = phone.filter(\.isNumber), code = code.filter(\.isNumber)
         guard phone.count == 11, code.count >= 4, !smsBusy else { return }
-        guard smsPrepared else { smsError = "请先获取验证码"; return }
+        guard smsPrepared else { smsError = L("请先获取验证码"); return }
         smsBusy = true; smsError = ""
         let form: [(String, String)] = [("service", DYPassport.host), ("mix_mode", "1"), ("mobile", Self.xor5Hex(Self.smsMobile(phone))),
                                         ("code", Self.xor5Hex(code)), ("fixed_mix_mode", "1")]
@@ -594,8 +595,8 @@ final class DYNativeLogin: ObservableObject {
         guard r.code == 0, r.http == 200 || loggedIn else {
             smsBusy = false
             let verify = r.code == 2046 || (r.data["account_flow"] as? String) == "verify"
-            smsError = verify ? "需要安全验证，请改用扫码登录"
-                : (r.desc.isEmpty ? "登录失败（\(r.code)）" : r.desc)
+            smsError = verify ? L("需要安全验证，请改用扫码登录")
+                : (r.desc.isEmpty ? L("登录失败（\(r.code)）") : r.desc)
             DDLog("DDNLOGIN sms login-fail code=\(r.code) verify=\(verify) keys=\(r.data.keys.sorted().joined(separator: ","))")
             return
         }
@@ -603,7 +604,7 @@ final class DYNativeLogin: ObservableObject {
         let ok = await completeLogin(redirect: redirect.hasPrefix("http") || redirect.hasPrefix("/") ? redirect : "")
         DDLog("DDNLOGIN sms complete ok=\(ok) sessionid=\(DYCookieJar.shared.value("sessionid") == nil ? "none" : "set") ticket=\(DYNativeTicket.hasTicket)")
         smsBusy = false
-        guard ok else { smsError = "登录未完成，请重试"; return }
+        guard ok else { smsError = L("登录未完成，请重试"); return }
         smsPrepared = false
         await DYCookieJar.shared.pushToWebKit()
         phase = .done

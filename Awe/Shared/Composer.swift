@@ -60,7 +60,7 @@ struct Composer: View {
                                 .labelStyle(.iconOnly).font(.system(size: 18)).foregroundStyle(.secondary).buttonStyle(.plain)
                                 .frame(width: 36, height: 44).contentShape(.rect)
                         }
-                        Button(showsEmoticons ? "键盘" : "表情", systemImage: showsEmoticons ? "keyboard" : "face.smiling") { toggleEmoticons() }
+                        Button(showsEmoticons ? String(localized: "键盘") : String(localized: "表情"), systemImage: showsEmoticons ? "keyboard" : "face.smiling") { toggleEmoticons() }
                             .labelStyle(.iconOnly).font(.system(size: 19)).foregroundStyle(.secondary).buttonStyle(.plain)
                             .contentTransition(.symbolEffect(.replace))
                             .frame(width: 44, height: 44).contentShape(.rect)

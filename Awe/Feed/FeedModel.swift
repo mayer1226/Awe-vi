@@ -32,7 +32,7 @@ final class FeedModel: Hashable {
     @ObservationIgnored var opensDetail = false
 
     /// 这条流叫什么，听的时候写在上面
-    @ObservationIgnored var name = "这一条"
+    @ObservationIgnored var name = String(localized: "这一条")
     /// 有看视频的页面放着它
     @ObservationIgnored var isShown = false
 

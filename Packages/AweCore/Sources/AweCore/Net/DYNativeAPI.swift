@@ -122,10 +122,10 @@ enum DYNative {
         case noLogin, noTicket, http(Int), empty
         var errorDescription: String? {
             switch self {
-            case .noLogin: "未登录"
-            case .noTicket: "登录票据未就绪"
+            case .noLogin: L("未登录")
+            case .noTicket: L("登录票据未就绪")
             case .http(let s): "HTTP \(s)"
-            case .empty: "抖音返回空响应"
+            case .empty: L("抖音返回空响应")
             }
         }
     }
@@ -474,7 +474,7 @@ extension DYNative {
     @MainActor
     static func sendLiveChat(roomID: String, webRID: String, content: String) async -> DYLiveChatOutcome {
         let ck = await DYNativeCookies.load()
-        guard !(ck.map["sessionid"] ?? "").isEmpty else { return .unavailable("未登录") }
+        guard !(ck.map["sessionid"] ?? "").isEmpty else { return .unavailable(L("未登录")) }
         do {
             let r = try await get("/webcast/room/chat/",
                                   [("room_id", roomID), ("content", content), ("type", "0")],
@@ -502,7 +502,7 @@ extension DYNative {
     @MainActor
     static func sendLiveLike(roomID: String, webRID: String, count: Int = 1) async -> DYLiveLikeOutcome {
         let ck = await DYNativeCookies.load()
-        guard !(ck.map["sessionid"] ?? "").isEmpty else { return .unavailable("未登录") }
+        guard !(ck.map["sessionid"] ?? "").isEmpty else { return .unavailable(L("未登录")) }
         do {
             let r = try await post("/webcast/room/like/",
                                    [("room_id", roomID), ("count", String(max(1, count)))],

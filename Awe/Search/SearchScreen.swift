@@ -42,7 +42,7 @@ struct SearchScreen: View {
     }
 
     private var field: some View {
-        SearchField(text: $text, hint: router.guesses.first?.word ?? "搜索作品和用户", isFocused: $isTyping) {
+        SearchField(text: $text, hint: router.guesses.first?.word ?? String(localized: "搜索作品和用户"), isFocused: $isTyping) {
             submit(text.isEmpty ? router.guesses.first?.word ?? "" : text)
         }
     }
@@ -57,8 +57,8 @@ struct SearchScreen: View {
     @ViewBuilder private var results: some View {
         VStack(spacing: 0) {
             HStack(spacing: 20) {
-                TextTab(title: "作品", isOn: scope == .posts, font: .headline) { scope = .posts }
-                TextTab(title: "用户", isOn: scope == .users, font: .headline) { scope = .users }
+                TextTab(title: String(localized: "作品"), isOn: scope == .posts, font: .headline) { scope = .posts }
+                TextTab(title: String(localized: "用户"), isOn: scope == .users, font: .headline) { scope = .users }
                 Spacer()
                 if scope == .posts, let posts, posts.items.contains(where: Listener.fits) {
                     Button { router.listen(posts.feed(from: 0, name: submitted ?? "")) } label: {
@@ -70,7 +70,7 @@ struct SearchScreen: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, 16)
             if scope == .posts, let posts {
-                ScrollView { PostGrid(list: posts, style: .cards, emptyText: "没有找到相关作品", name: submitted ?? "") }
+                ScrollView { PostGrid(list: posts, style: .cards, emptyText: String(localized: "没有找到相关作品"), name: submitted ?? "") }
                     .task(id: submitted) { if !posts.hasLoaded { await posts.loadMore() } }
             } else if let users {
                 List(users.items) { a in
@@ -97,7 +97,7 @@ struct SearchScreen: View {
         let q = t.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !q.isEmpty else { return }
         // 抖音的搜索接口不给游客用
-        guard client.session == .signedIn else { router.say("请先登录"); router.showsLogin = true; return }
+        guard client.session == .signedIn else { router.say(String(localized: "请先登录")); router.showsLogin = true; return }
         show(q, Paged { try await AweClient.shared.searchPosts(q, $0) })
     }
 

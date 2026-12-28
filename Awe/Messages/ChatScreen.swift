@@ -42,14 +42,14 @@ struct ChatScreen: View {
             if list.isEmpty {
                 if let e = chat.error {
                     ContentUnavailableView { Label("无法加载", systemImage: "wifi.exclamationmark") } description: { Text(e) } actions: {
-                        Button(chat.needsLogin ? "登录" : "重试") { if chat.needsLogin { router.showsLogin = true } else { tries += 1 } }.buttonStyle(.glass)
+                        Button(chat.needsLogin ? String(localized: "登录") : String(localized: "重试")) { if chat.needsLogin { router.showsLogin = true } else { tries += 1 } }.buttonStyle(.glass)
                     }
                 }
                 else if chat.isLoading { ProgressView() }
             }
         }
         .safeAreaBar(edge: .bottom) {
-            Composer(placeholder: "发消息", draft: draft, onPhoto: { data in
+            Composer(placeholder: String(localized: "发消息"), draft: draft, onPhoto: { data in
                 guard Features.sendingEnabled else { router.say(Features.sendingNote); return }
                 chat.send(image: data)
             }) {
@@ -130,7 +130,7 @@ struct ChatScreen: View {
     @ViewBuilder private func bubble(_ m: ChatMessage) -> some View {
         switch m.body {
         case .text(let t): words(t, m.isMine)
-        case .unsupported: words("暂不支持显示这条消息", m.isMine).opacity(0.6)
+        case .unsupported: words(String(localized: "暂不支持显示这条消息"), m.isMine).opacity(0.6)
         case .system: EmptyView()
         case .sticker(let url, let aspect):
             RemoteImage(url: url, pixels: 400).frame(width: 110 * min(aspect, 1.4), height: 110).clipShape(.rect(cornerRadius: 14))
@@ -178,9 +178,9 @@ extension Date {
     var moment: String {
         let c = Calendar.current, time = formatted(.dateTime.hour(.twoDigits(amPM: .omitted)).minute())
         if c.isDateInToday(self) { return time }
-        if c.isDateInYesterday(self) { return "昨天 \(time)" }
+        if c.isDateInYesterday(self) { return String(localized: "昨天 \(time)") }
         let d = c.dateComponents([.year, .month, .day], from: self)
-        let day = "\(d.month ?? 1)月\(d.day ?? 1)日 \(time)"
-        return d.year == c.component(.year, from: .now) ? day : "\(d.year ?? 0)年\(day)"
+        let day = String(localized: "\(d.month ?? 1)月\(d.day ?? 1)日 \(time)")
+        return d.year == c.component(.year, from: .now) ? day : String(localized: "\(d.year ?? 0)年\(day)")
     }
 }

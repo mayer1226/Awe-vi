@@ -115,7 +115,8 @@ struct DYLiveRoomStats: Equatable {
         guard n >= 10_000 else { return String(n) }
         let w = Double(n) / 10_000
         let s = w >= 100 ? String(format: "%.0f", w) : String(format: "%.1f", w)
-        return (s.hasSuffix(".0") ? String(s.dropLast(2)) : s) + "万"
+        let trimmed = s.hasSuffix(".0") ? String(s.dropLast(2)) : s
+        return L("\(trimmed)万")
     }
 }
 
@@ -219,24 +220,25 @@ enum DYLiveIM {
             let count = Int(max(p.int(29), p.int(5), p.int(6), 1))
             // 连击：同一个人、同一个礼物、同一组（groupId field 11）合成一条，个数往上加
             let key = "gift:\(user?.int(1) ?? 0):\(p.int(2)):\(p.int(11))"
-            return DYLiveIMEvent(id: key, kind: .gift, user: nickname(user), text: "送出了 \(name.isEmpty ? "礼物" : name)",
+            let shownGift = name.isEmpty ? L("礼物") : name
+            return DYLiveIMEvent(id: key, kind: .gift, user: nickname(user), text: L("送出了 \(shownGift)"),
                                  image: imageURL(gift?.sub(1)) ?? imageURL(gift?.sub(21)), giftName: name, count: count,
                                  badges: badges(user))
         case "WebcastMemberMessage":
             let user = nickname(p.sub(2))
             guard !user.isEmpty else { return nil }
-            return DYLiveIMEvent(id: id, kind: .member, user: user, text: "来了")
+            return DYLiveIMEvent(id: id, kind: .member, user: user, text: L("来了"))
         case "WebcastLikeMessage":
             let user = nickname(p.sub(5))
             guard !user.isEmpty else { return nil }
-            return DYLiveIMEvent(id: id, kind: .like, user: user, text: "为主播点赞了", count: max(0, Int(truncatingIfNeeded: p.int(2))))
+            return DYLiveIMEvent(id: id, kind: .like, user: user, text: L("为主播点赞了"), count: max(0, Int(truncatingIfNeeded: p.int(2))))
         case "WebcastSocialMessage":
             let user = nickname(p.sub(2))
             guard !user.isEmpty else { return nil }
             let action = p.int(4)
-            return DYLiveIMEvent(id: id, kind: .social, user: user, text: action == 1 ? "关注了主播" : "分享了直播间")
+            return DYLiveIMEvent(id: id, kind: .social, user: user, text: action == 1 ? L("关注了主播") : L("分享了直播间"))
         case "WebcastControlMessage":
-            return p.int(2) == 3 ? DYLiveIMEvent(id: id, kind: .ended, user: "", text: "直播已结束") : nil
+            return p.int(2) == 3 ? DYLiveIMEvent(id: id, kind: .ended, user: "", text: L("直播已结束")) : nil
         default:
             return nil
         }

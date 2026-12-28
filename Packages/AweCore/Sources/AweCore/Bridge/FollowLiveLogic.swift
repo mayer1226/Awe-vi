@@ -334,9 +334,9 @@ enum DYFollowSelectionFailure: Equatable {
 
     var message: String {
         switch self {
-        case .unavailable: "这个直播间暂时没有可播放的线路"
-        case .requestFailed: "直播线路获取失败"
-        case .decodeFailed: "直播数据无法解析"
+        case .unavailable: L("这个直播间暂时没有可播放的线路")
+        case .requestFailed: L("直播线路获取失败")
+        case .decodeFailed: L("直播数据无法解析")
         }
     }
 

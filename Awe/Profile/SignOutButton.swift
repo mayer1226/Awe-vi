@@ -28,7 +28,7 @@ struct SignOutButton: View {
         isLeaving = true
         Task {
             defer { isLeaving = false }
-            do { try await client.signOut(localOnly: localOnly); router.say("已退出登录") } catch { failure = error.localizedDescription }
+            do { try await client.signOut(localOnly: localOnly); router.say(String(localized: "已退出登录")) } catch { failure = error.localizedDescription }
         }
     }
 }

@@ -103,18 +103,19 @@ struct DYAweme: Identifiable, Codable, Equatable, Sendable {
         guard let publishedAt, publishedAt.isFinite, publishedAt > 0,
               publishedAt <= now.timeIntervalSince1970 else { return nil }
         let age = now.timeIntervalSince1970 - publishedAt
-        if age < 60 { return "刚刚发布" }
-        if age < 3600 { return "\(Int(age / 60))分钟前发布" }
-        if age < 86400 { return "\(Int(age / 3600))小时前发布" }
-        if age < 604800 { return "\(Int(age / 86400))天前发布" }
+        if age < 60 { return L("刚刚发布") }
+        if age < 3600 { return L("\(Int(age / 60))分钟前发布") }
+        if age < 86400 { return L("\(Int(age / 3600))小时前发布") }
+        if age < 604800 { return L("\(Int(age / 86400))天前发布") }
         let formatter = DateFormatter()
-        formatter.locale = Locale(identifier: "zh_CN")
+        formatter.locale = Locale.current
         formatter.dateFormat = "yyyy-MM-dd"
-        return formatter.string(from: Date(timeIntervalSince1970: publishedAt)) + " 发布"
+        let dateText = formatter.string(from: Date(timeIntervalSince1970: publishedAt))
+        return L("\(dateText) 发布")
     }
 
     func metadataText(now: Date = Date()) -> String? {
-        let parts = [isAd == true ? "广告" : nil, publicationText(now: now), aiDeclaration?.trimmingCharacters(in: .whitespacesAndNewlines)]
+        let parts = [isAd == true ? L("广告") : nil, publicationText(now: now), aiDeclaration?.trimmingCharacters(in: .whitespacesAndNewlines)]
             .compactMap { $0 }.filter { !$0.isEmpty }
         return parts.isEmpty ? nil : parts.joined(separator: " · ")
     }
@@ -169,7 +170,7 @@ enum DYDiggEvaluator {
             return .needsVerify(decision)
         }
         if (r.bdt ?? 0) != 0 {
-            let reason = r.msg?.isEmpty == false ? r.msg! : "请先完成安全验证"
+            let reason = r.msg?.isEmpty == false ? r.msg! : L("请先完成安全验证")
             return .failed(reason)
         }
         if r.hooked == false || r.status == 403 {
@@ -181,9 +182,9 @@ enum DYDiggEvaluator {
         }
         if r.status == 200 && r.statusCode == nil {
             DYLiveModel.log("DDACT digg 空响应")
-            return .failed("点赞失败，请稍后重试")
+            return .failed(L("点赞失败，请稍后重试"))
         }
-        return .failed("点赞失败（\(r.statusCode ?? r.status)）")
+        return .failed(L("点赞失败（\(r.statusCode ?? r.status)）"))
     }
 }
 // END DYDiggEvaluation
@@ -323,8 +324,8 @@ enum DYError: LocalizedError {
     case notReady, blocked(String), bad(String)
     var errorDescription: String? {
         switch self {
-        case .notReady: "正在加载，请稍后再试"
-        case .blocked: "加载失败，请稍后重试"
+        case .notReady: L("正在加载，请稍后再试")
+        case .blocked: L("加载失败，请稍后重试")
         case .bad(let m): m
         }
     }
@@ -700,13 +701,13 @@ final class DouyinBridge: NSObject, ObservableObject, WKNavigationDelegate {
                 DYLiveModel.log("DDNATIVEJS captcha-fallback name=\(name) → page")
             } else if DYNative.nativeOnly || (isWrite && hasNativeTicket) {
                 DYLiveModel.log("DDNATIVEJS failed name=\(name)")
-                throw DYError.bad("加载失败，请稍后重试")
+                throw DYError.bad(L("加载失败，请稍后重试"))
             }
         } else if DYNative.nativeOnly, !DYNativeJS.isPageOnly(body), !isWrite {
             // 这段脚本依赖网页（DOM / 页面 SDK），原生跑不了：只走原生模式下照实报出来
             let tag = body.range(of: #"/(aweme|webcast|web)/v\d/[a-zA-Z0-9_/]+"#, options: .regularExpression).map { String(body[$0]) } ?? "页面脚本"
             DYLiveModel.log("DDNATIVEJS needs-page \(tag)")
-            throw DYError.bad("加载失败，请稍后重试")
+            throw DYError.bad(L("加载失败，请稍后重试"))
         }
         var lastErr: Error = DYError.notReady
         for attempt in 0..<attempts {
@@ -717,7 +718,7 @@ final class DouyinBridge: NSObject, ObservableObject, WKNavigationDelegate {
             do {
                 // 大响应（如消息列表 ~150KB）冷网络下求值慢，失败时记录真实错误码便于定位
                 let r = try await web.callAsyncJavaScript(Self.requestJS + body, arguments: args, contentWorld: .page)
-                guard let s = r as? String, let d = s.data(using: .utf8) else { throw DYError.bad("返回为空") }
+                guard let s = r as? String, let d = s.data(using: .utf8) else { throw DYError.bad(L("返回为空")) }
                 return d
             } catch {
                 lastErr = error
@@ -794,7 +795,7 @@ final class DouyinBridge: NSObject, ObservableObject, WKNavigationDelegate {
         if !nativeWrite {
             guard await ensureWriteReady() else {
                 DYLiveModel.log("DDACT digg 签名页没就绪")
-                return .failed("点赞失败，请稍后重试")
+                return .failed(L("点赞失败，请稍后重试"))
             }
         }
         let args: [String: Any] = ["id": id, "type": like ? "1" : "0", "itemType": String(itemType)]
@@ -816,15 +817,15 @@ final class DouyinBridge: NSObject, ObservableObject, WKNavigationDelegate {
                 if nativeWrite { await DYCookieJar.shared.pullFromWebKit(tag: "digg") }
                 outcome = try await requestOnce()
             case .cancelled:
-                return .failed("已取消验证")
+                return .failed(L("已取消验证"))
             case .failed(let why):
-                return .failed("验证未完成：\(why)")
+                return .failed(L("验证未完成：\(why)"))
             }
         }
         switch outcome {
         case .ok: return .ok
         case .notLoggedIn: return .notLoggedIn
-        case .needsVerify: return .failed("操作失败，请稍后再试")
+        case .needsVerify: return .failed(L("操作失败，请稍后再试"))
         case .needsRearm(let why), .failed(let why): return .failed(why)
         }
     }
@@ -840,7 +841,7 @@ final class DouyinBridge: NSObject, ObservableObject, WKNavigationDelegate {
     private static func interpret(_ r: DYActionResp) -> DYActionResult {
         if r.status == 200, (r.statusCode ?? 0) == 0 { return .ok }
         if r.statusCode == 8 || (r.msg ?? "").contains("未登录") { return .notLoggedIn }
-        return .failed(r.msg?.isEmpty == false ? r.msg! : "点赞失败（\(r.statusCode ?? r.status)）")
+        return .failed(r.msg?.isEmpty == false ? r.msg! : L("点赞失败（\(r.statusCode ?? r.status)）"))
     }
 
     /// 真收藏 / 取消收藏
@@ -862,7 +863,7 @@ final class DouyinBridge: NSObject, ObservableObject, WKNavigationDelegate {
     func fetchComments(_ id: String, cursor: Int, insert: String? = nil) async throws -> (items: [DYComment], cursor: Int, hasMore: Bool, total: Int) {
         // 原生签名直连：不等签名页就绪；拿不到再走网页
         if DYNative.enabled, let p = await DYNative.comments(id, cursor: cursor, insert: insert) { return p }
-        if DYNative.nativeOnly { throw DYError.bad("评论加载失败") }
+        if DYNative.nativeOnly { throw DYError.bad(L("评论加载失败")) }
         let d = try await call(Self.commentJS, args: ["id": id, "cursor": String(cursor), "ins": insert ?? ""])
         let p = try JSONDecoder().decode(DYCommentPage.self, from: d)
         guard p.status == 200 else { throw DYError.blocked("HTTP \(p.status)") }
@@ -887,7 +888,7 @@ final class DouyinBridge: NSObject, ObservableObject, WKNavigationDelegate {
         case .notLoggedIn:
             throw DYError.blocked("HTTP 401")
         case .decodeFailed, .unexpectedShape:
-            throw DYError.bad("直播数据无法解析")
+            throw DYError.bad(L("直播数据无法解析"))
         case .requestFailed:
             throw DYError.blocked(result.status == 200 ? "连接失败" : "HTTP \(result.status)")
         }
@@ -1025,7 +1026,7 @@ final class DouyinBridge: NSObject, ObservableObject, WKNavigationDelegate {
             guard liveCursorGeneration == generation else { return [] }
             let p = try JSONDecoder().decode(DYLiveResp.self, from: d)
             guard p.status == 200 else {
-                throw DYError.bad("加载失败（\(p.status)）")
+                throw DYError.bad(L("加载失败（\(p.status)）"))
             }
             liveOffset += 15
             return p.items

@@ -101,9 +101,9 @@ struct PostGrid: View {
         case notes
     }
     var style: Style = .covers
-    var emptyText = "暂无作品"
+    var emptyText = String(localized: "暂无作品")
     /// 这一批叫什么
-    var name = "作品"
+    var name = String(localized: "作品")
     /// 封面网格把「刚刚看过哪条」和滚动能力交给外面，用它在底下浮一个跳转按钮
     var resume: GridResume?
     @Namespace private var zoom
@@ -161,7 +161,7 @@ struct PostGrid: View {
         .buttonStyle(.plain)
         .id(post.id)
         .matchedTransitionSource(id: post.id, in: zoom) { $0.clipShape(.rect(cornerRadius: 0)) }
-        .accessibilityLabel(watched ? "刚刚看过，\(post.caption)" : post.caption)
+        .accessibilityLabel(watched ? String(localized: "刚刚看过，\(post.caption)") : post.caption)
         .onAppear { if post.id == list.items.last?.id { Task { await list.loadMore() } } }
     }
 

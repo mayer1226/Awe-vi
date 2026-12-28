@@ -49,7 +49,7 @@ struct VersionRow: View {
         isSigningIn = true
         Task {
             defer { isSigningIn = false }
-            do { try await client.importLogin(data); router.say("登录成功") } catch { router.say(error.localizedDescription) }
+            do { try await client.importLogin(data); router.say(String(localized: "登录成功")) } catch { router.say(error.localizedDescription) }
         }
     }
 

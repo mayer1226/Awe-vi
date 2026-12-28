@@ -62,7 +62,7 @@ enum NearbyFeed {
             const list = (parse(raw) || {}).aweme_list || [];
             return JSON.stringify(list.filter(a => a && a.aweme_id && a.video && a.aweme_type !== 101 && !a.is_ads && !a.raw_ad_data).map(mapA));
             """
-            guard let json = await DYNativeJS.shared.run(prelude: DouyinBridge.requestJS, body: body, args: ["raw": String(decoding: data, as: UTF8.self)], name: "nearby") else { throw DYError.bad("同城没有返回内容") }
+            guard let json = await DYNativeJS.shared.run(prelude: DouyinBridge.requestJS, body: body, args: ["raw": String(decoding: data, as: UTF8.self)], name: "nearby") else { throw DYError.bad(L("同城没有返回内容")) }
             let items = try JSONDecoder().decode([DYAweme].self, from: Data(json.utf8))
             DYLiveModel.log("DDNEARBY round=\(r) city=\(city) 作品=\(items.count) \(data.count / 1024)KB")
             return items

@@ -20,7 +20,7 @@ enum DYLogout {
             let (_, r) = try await get("/passport/web/logout/", cookie)
             let dead = try await isExpired(cookie)
             DYLiveModel.log("DDSESSION 登出 http=\(r.statusCode) 登出前过期=\(before) 已作废=\(dead)")
-            guard dead else { throw AweError.failed("退出失败，请重试") }
+            guard dead else { throw AweError.failed(L("退出失败，请重试")) }
         }
     }
 
@@ -38,7 +38,7 @@ enum DYLogout {
 
     private static func isExpired(_ cookie: String) async throws -> Bool {
         let (d, _) = try await get("/passport/account/info/v2/", cookie)
-        guard let o = try? JSONSerialization.jsonObject(with: d) as? [String: Any], let message = o["message"] as? String else { throw AweError.failed("网络连接失败") }
+        guard let o = try? JSONSerialization.jsonObject(with: d) as? [String: Any], let message = o["message"] as? String else { throw AweError.failed(L("网络连接失败")) }
         return message != "success"
     }
 
@@ -48,7 +48,7 @@ enum DYLogout {
         r.setValue(DYPassport.userAgent, forHTTPHeaderField: "User-Agent")
         r.setValue(DYPassport.host + "/", forHTTPHeaderField: "Referer")
         let (d, response) = try await session.data(for: r)
-        guard let http = response as? HTTPURLResponse, http.statusCode < 400 else { throw AweError.failed("网络连接失败") }
+        guard let http = response as? HTTPURLResponse, http.statusCode < 400 else { throw AweError.failed(L("网络连接失败")) }
         return (d, http)
     }
 

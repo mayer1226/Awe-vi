@@ -57,7 +57,7 @@ enum DYPassportVerify {
 
     /// 弹出验证页，等用户完成。期间同一时刻只允许一个。
     static func run(decision: String) async -> Outcome {
-        guard current == nil, let top = topController() else { return .failed("无法打开验证页面") }
+        guard current == nil, let top = topController() else { return .failed(L("无法打开验证页面")) }
         let vc = VerifyController(decision: decision)
         current = vc
         defer { current = nil }
@@ -137,13 +137,13 @@ enum DYPassportVerify {
             web.translatesAutoresizingMaskIntoConstraints = false
 
             let title = UILabel()
-            title.text = "身份验证"
+            title.text = L("身份验证")
             title.font = .preferredFont(forTextStyle: .headline)
-            hint.text = "正在加载…"
+            hint.text = L("正在加载…")
             hint.font = .preferredFont(forTextStyle: .footnote)
             hint.textColor = .secondaryLabel
             hint.numberOfLines = 0
-            let cancel = UIButton(type: .system, primaryAction: UIAction(title: "取消") { [weak self] _ in self?.finish(.cancelled) })
+            let cancel = UIButton(type: .system, primaryAction: UIAction(title: L("取消")) { [weak self] _ in self?.finish(.cancelled) })
             cancel.accessibilityIdentifier = "douyin.verify.cancel"
             let head = UIStackView(arrangedSubviews: [title, UIView(), cancel])
             head.axis = .horizontal
@@ -190,14 +190,14 @@ enum DYPassportVerify {
             progress = stage
             let verifying = stage == "verifying"
             hint.text = verifying
-                ? "请按提示完成验证"
-                : "正在加载…"
+                ? L("请按提示完成验证")
+                : L("正在加载…")
             DYPassportVerify.log("DDVERIFY phase=\(stage)")
             timeoutTask?.cancel()
             let phaseDeadline = verifying ? deadline : min(deadline, .now + .seconds(20))
             timeoutTask = Task { [weak self] in
                 do { try await Task.sleep(until: phaseDeadline, clock: .continuous) } catch { return }
-                self?.finish(.failed(verifying ? "未收到结果" : "加载超时"))
+                self?.finish(.failed(verifying ? L("未收到结果") : L("加载超时")))
             }
         }
 
@@ -220,7 +220,16 @@ enum DYPassportVerify {
                     }
                     let passed = stage == "done" && (result["status"] as? Bool) == true
                     DYPassportVerify.log("DDVERIFY phase=result stage=\(stage) status=\(passed ? 1 : 0)")
-                    finish(passed ? .passed : .failed(result["msg"] as? String ?? "身份验证未通过"))
+                    let why: String
+                    switch stage {
+                    case "no-require": why = L("抖音网页没加载完")
+                    case "no-sdk": why = L("抖音网页版本变了，找不到身份验证组件")
+                    case "bad-decision": why = L("抖音给的验证信息无法识别")
+                    case "init-error": why = L("身份验证组件初始化失败")
+                    case "verify-error": why = L("身份验证出错")
+                    default: why = (result["msg"] as? String).flatMap { $0 == "身份验证未通过" ? nil : $0 } ?? L("身份验证未通过")
+                    }
+                    finish(passed ? .passed : .failed(why))
                     return
                 } catch {
                     guard cont != nil else { return }
@@ -297,16 +306,16 @@ enum DYCaptchaPage {
             web.translatesAutoresizingMaskIntoConstraints = false
 
             let title = UILabel()
-            title.text = "安全验证"
+            title.text = L("安全验证")
             title.font = .preferredFont(forTextStyle: .headline)
             let hint = UILabel()
-            hint.text = "请按提示完成验证"
+            hint.text = L("请按提示完成验证")
             hint.font = .preferredFont(forTextStyle: .footnote)
             hint.textColor = .secondaryLabel
             hint.numberOfLines = 0
-            let cancel = UIButton(type: .system, primaryAction: UIAction(title: "取消") { [weak self] _ in self?.finish(false) })
+            let cancel = UIButton(type: .system, primaryAction: UIAction(title: L("取消")) { [weak self] _ in self?.finish(false) })
             cancel.accessibilityIdentifier = "douyin.captcha.cancel"
-            let done = UIButton(type: .system, primaryAction: UIAction(title: "完成") { [weak self] _ in self?.finish(true) })
+            let done = UIButton(type: .system, primaryAction: UIAction(title: L("完成")) { [weak self] _ in self?.finish(true) })
             done.titleLabel?.font = .preferredFont(forTextStyle: .headline)
             done.accessibilityIdentifier = "douyin.captcha.done"
             let head = UIStackView(arrangedSubviews: [cancel, title, UIView(), done])

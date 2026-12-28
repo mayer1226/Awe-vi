@@ -85,7 +85,7 @@ struct ListenScreen: View {
         return HStack(spacing: 0) {
             Menu {
                 Picker("倍速", selection: Binding(get: { pool.rate }, set: { pool.rate = $0 })) {
-                    ForEach(Set([0.75, 1, 1.25, 1.5, 1.75, 2, 3, pool.rate] as [Float]).sorted(), id: \.self) { Text($0 == 1 ? "正常" : $0.speed).tag($0) }
+                    ForEach(Set([0.75, 1, 1.25, 1.5, 1.75, 2, 3, pool.rate] as [Float]).sorted(), id: \.self) { Text($0 == 1 ? String(localized: "正常") : $0.speed).tag($0) }
                 }
             } label: { extra(pool.rate != 1) { Text(pool.rate.speed).font(.system(size: 17, weight: .semibold)).monospacedDigit() } }
                 .accessibilityLabel("倍速")
@@ -118,7 +118,7 @@ private struct SleepButton<Face: View>: View {
             ForEach([15, 30, 60, 90], id: \.self) { m in Button("\(m)分钟") { listener.sleep = .at(.now + Double(m) * 60) } }
             Button("播完这条") { listener.sleep = .afterThis }
             if listener.sleep != nil { Divider(); Button("不定时", systemImage: "xmark") { listener.sleep = nil } }
-        } label: { face(listener.sleep != nil, listener.sleep == .afterThis ? "本条" : listener.minutesLeft.map { "\($0)分" }) }
+        } label: { face(listener.sleep != nil, listener.sleep == .afterThis ? String(localized: "本条") : listener.minutesLeft.map { String(localized: "\($0)分") }) }
             .accessibilityLabel("定时停止")
     }
 }
@@ -246,7 +246,7 @@ private struct Transport: View {
         }
     }
 
-    private func key(_ name: String, _ symbol: String, _ size: CGFloat, _ run: @escaping () -> Void) -> some View {
+    private func key(_ name: LocalizedStringKey, _ symbol: String, _ size: CGFloat, _ run: @escaping () -> Void) -> some View {
         Button(action: run) {
             Image(systemName: symbol).font(.system(size: size, weight: .medium)).contentTransition(.symbolEffect(.replace))
                 .frame(maxWidth: .infinity).frame(height: 60).contentShape(.rect)

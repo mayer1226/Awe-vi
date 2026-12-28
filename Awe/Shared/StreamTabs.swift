@@ -7,10 +7,10 @@ enum Stream: String, Codable, Hashable, CaseIterable {
     case live, nearby, following, recommended
     @MainActor var title: String {
         switch self {
-        case .recommended: "推荐"
-        case .following: "关注"
-        case .nearby: Locator.shared.city?.name ?? "同城"
-        case .live: "直播"
+        case .recommended: String(localized: "推荐")
+        case .following: String(localized: "关注")
+        case .nearby: Locator.shared.city?.name ?? String(localized: "同城")
+        case .live: String(localized: "直播")
         }
     }
 }

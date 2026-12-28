@@ -171,7 +171,7 @@ struct WatchScreen: View {
                   // 胶囊旁边放得下就和它齐平，放不下就在它上面；桌面那样立着时在上半屏的画面角上
                   let isBeside = (width - 460) / 2 > CornerButtons.size.width + 24
                   let bottom = fold.map { $0.first.maxY - 20 } ?? full - Self.barBottom(safe) - (isBeside ? 0 : 54 + 12)
-                  CornerButtons(press: press, isOpen: isToolsUp, title: isMain ? "消息" : "返回", symbol: isMain ? "bubble" : "chevron.backward",
+                  CornerButtons(press: press, isOpen: isToolsUp, title: isMain ? String(localized: "消息") : String(localized: "返回"), symbol: isMain ? "bubble" : "chevron.backward",
                                 badge: isMain ? router.allUnread : 0, isShown: sheetHeight <= 40 && !writes && scrub == nil) { isMain ? router.open(.messages) : router.back() }
                       .position(x: width - (isBeside ? 20 : 12) - CornerButtons.size.width / 2, y: bottom - CornerButtons.size.height / 2)
               }
@@ -226,7 +226,7 @@ struct WatchScreen: View {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button(action: press.tap) {
                         Label {
-                            Text(isToolsUp ? "收起工具" : "工具")
+                            Text(isToolsUp ? String(localized: "收起工具") : String(localized: "工具"))
                         } icon: {
                             if !isToolsUp, Updater.shared.hasNews { Image(uiImage: ToolIcon.withNews) } else { Image(systemName: isToolsUp ? "xmark" : "slider.horizontal.3") }
                         }
@@ -334,7 +334,7 @@ struct WatchScreen: View {
         }
     }
 
-    private func step(_ name: String, _ symbol: String, _ by: Int) -> some View {
+    private func step(_ name: LocalizedStringKey, _ symbol: String, _ by: Int) -> some View {
         Button(name, systemImage: symbol) { model.onStep?(by) }
             .labelStyle(.iconOnly).font(.system(size: 16, weight: .semibold)).buttonStyle(.plain)
             .frame(width: 44, height: 44).contentShape(.circle)

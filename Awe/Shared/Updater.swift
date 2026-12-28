@@ -71,7 +71,7 @@ final class Updater {
         let tagName: String, body: String?, publishedAt: Date?, htmlUrl: URL, assets: [Asset]
     }
 
-    private struct CheckError: LocalizedError { var errorDescription: String? { "检测失败，请稍后重试" } }
+    private struct CheckError: LocalizedError { var errorDescription: String? { String(localized: "检测失败，请稍后重试") } }
 
     private static func newer(_ tag: String) -> String? {
         let v = tag.lowercased().hasPrefix("v") ? String(tag.dropFirst()) : tag

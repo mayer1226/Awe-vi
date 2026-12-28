@@ -18,7 +18,7 @@ struct SearchHome: View {
                     page {
                         words
                         NotesHeader(list: router.notes)
-                        PostGrid(list: router.notes, style: .notes, name: "猜你想看").id(router.notes.items.first?.id).transition(.opacity)
+                        PostGrid(list: router.notes, style: .notes, name: String(localized: "猜你想看")).id(router.notes.items.first?.id).transition(.opacity)
                             .task { await router.stockNotes() }
                     }
                     .frame(width: 368)
@@ -129,7 +129,7 @@ private struct HistoryWords: View {
                     }
             }
             if words.count > 4 {
-                Button(showsAll ? "收起" : "展开更多") { withAnimation(.smooth(duration: 0.3)) { showsAll.toggle() } }
+                Button(showsAll ? String(localized: "收起") : String(localized: "展开更多")) { withAnimation(.smooth(duration: 0.3)) { showsAll.toggle() } }
                     .font(.footnote).foregroundStyle(.secondary).buttonStyle(.plain)
                     .frame(maxWidth: .infinity, minHeight: 32).contentShape(.rect).padding(.bottom, 6)
             }
@@ -192,7 +192,7 @@ private struct HotBoards: View {
                 HStack(spacing: 26) {
                     ForEach(HotBoard.allCases) { b in
                         Button { withAnimation(.smooth(duration: 0.2)) { board = b } } label: {
-                            Text(b.rawValue).font(.callout.weight(b == board ? .semibold : .regular))
+                            Text(b.title).font(.callout.weight(b == board ? .semibold : .regular))
                                 .foregroundStyle(b == board ? .primary : .secondary)
                                 .frame(minHeight: 44).contentShape(.rect)
                         }
@@ -283,5 +283,5 @@ private struct HotLabel: View {
 
 private extension Int {
     /// 1139.5万
-    var heat: String { self >= 10000 ? (Double(self) / 10000).formatted(.number.precision(.fractionLength(1)).grouping(.never)) + "万" : "\(self)" }
+    var heat: String { self >= 10000 ? String(localized: "\((Double(self) / 10000).formatted(.number.precision(.fractionLength(1)).grouping(.never)))万") : "\(self)" }
 }

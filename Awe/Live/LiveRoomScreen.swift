@@ -327,7 +327,7 @@ private struct LivePage: View {
                     .padding(.trailing, p.talk.width > 330 && fold == nil && p.media.maxY > p.talk.minY ? p.talk.width * 0.18 : 0)
             }
             Group { if writes, isCurrent {
-                DanmakuBar(placeholder: "说点什么") { try await chat.send($0) } close: { withAnimation(.smooth(duration: 0.3)) { writes = false } }
+                DanmakuBar(placeholder: String(localized: "说点什么")) { try await chat.send($0) } close: { withAnimation(.smooth(duration: 0.3)) { writes = false } }
                     .transition(.blurReplace)
             } else {
                 HStack(spacing: 8) {

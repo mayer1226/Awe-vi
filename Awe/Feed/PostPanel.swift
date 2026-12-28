@@ -195,7 +195,7 @@ struct PostPanel: View {
             Button { if rest > 0 { Task { await model.expand(c) } } else { fold(c, scroll) } } label: {
                 HStack(spacing: 6) {
                     Capsule().fill(.quaternary).frame(width: 22, height: 1).padding(.trailing, 4)
-                    Text(rest == 0 ? "收起" : shown == 0 ? "展开 \(rest) 条回复" : "展开更多").contentTransition(.identity)
+                    Text(rest == 0 ? String(localized: "收起") : shown == 0 ? String(localized: "展开 \(rest) 条回复") : String(localized: "展开更多")).contentTransition(.identity)
                     ZStack {
                         if model.loadingReplies.contains(c.id) { ProgressView().controlSize(.mini) } else {
                             Image(systemName: "chevron.down").imageScale(.small).rotationEffect(.degrees(rest == 0 ? 180 : 0))
@@ -284,7 +284,7 @@ struct PostPanel: View {
     }
 
     private var composer: some View {
-        Composer(placeholder: target.map { "回复 \(($0.reply ?? $0.thread).author.name)" } ?? "说点什么", draft: draft,
+        Composer(placeholder: target.map { String(localized: "回复 \(($0.reply ?? $0.thread).author.name)") } ?? String(localized: "说点什么"), draft: draft,
                  isSending: isSending, attachment: attachment, removeAttachment: { attachment = nil }, onPhoto: { attachment = $0 }, mentions: true, others: model.people,
                  bottom: bottomGap ?? (isDocked ? 8 : 16), allows: { client.session == .signedIn ? true : { router.showsLogin = true; return false }() }, send: send)
             .onChange(of: draft.isFocused) { _, on in
@@ -329,7 +329,7 @@ private struct PanelCaption: View {
                         .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { whole = $0 }
                 }
             if isOpen || whole > shown + 2 {
-                Button(isOpen ? "收起" : "展开") { withAnimation(.smooth(duration: 0.3)) { isOpen.toggle() } }
+                Button(isOpen ? String(localized: "收起") : String(localized: "展开")) { withAnimation(.smooth(duration: 0.3)) { isOpen.toggle() } }
                     .font(.subheadline.weight(.medium)).foregroundStyle(.secondary).buttonStyle(.plain)
                     .frame(minHeight: 32).contentShape(.rect)
             }
@@ -364,7 +364,7 @@ private struct PostHeader: View {
                 .buttonStyle(.plain)
                 Spacer(minLength: 0)
                 if !client.isMe(post.author) {
-                    Button(r.isFollowed ? "已关注" : "关注") { r.toggleFollow(post, client: client, router: router) }
+                    Button(r.isFollowed ? String(localized: "已关注") : String(localized: "关注")) { r.toggleFollow(post, client: client, router: router) }
                         .font(.subheadline.weight(.semibold))
                         .buttonStyle(.bordered)
                         .buttonBorderShape(.capsule)
@@ -382,11 +382,11 @@ private struct PostHeader: View {
                 MoreMenu(post: post, model: model, openSettings: openSettings) { label("ellipsis", nil, nil) }
             }
             .padding(.horizontal, -4)
-            Text(r.comments > 0 ? "\(r.comments.short) 条评论" : "评论").font(.headline).padding(.top, 4)
+            Text(r.comments > 0 ? String(localized: "\(r.comments.short) 条评论") : String(localized: "评论")).font(.headline).padding(.top, 4)
         }
     }
 
-    private func action(_ symbol: String, _ text: String, _ name: String, tint: Color?, bounce: Int = 0, _ run: @escaping () -> Void) -> some View {
+    private func action(_ symbol: String, _ text: String, _ name: LocalizedStringKey, tint: Color?, bounce: Int = 0, _ run: @escaping () -> Void) -> some View {
         Button(action: run) { label(symbol, text, tint, bounce) }
             .buttonStyle(.plain)
             .sensoryFeedback(.impact(weight: .light), trigger: tint != nil)
@@ -433,7 +433,7 @@ private struct MoreMenu<Label: View>: View {
                             .pickerStyle(.menu)
                     }
                     Picker(selection: Binding(get: { model.pool.rate }, set: { model.pool.rate = $0 })) {
-                        ForEach(tools.rates, id: \.self) { Text($0 == 1 ? "正常" : $0.speed).tag($0) }
+                        ForEach(tools.rates, id: \.self) { Text($0 == 1 ? String(localized: "正常") : $0.speed).tag($0) }
                     } label: { SwiftUI.Label("倍速", systemImage: "gauge.with.dots.needle.67percent") }
                         .pickerStyle(.menu)
                 }
@@ -475,10 +475,10 @@ extension Date {
     var relative: String {
         let s = Date.now.timeIntervalSince(self)
         switch s {
-        case ..<60: return "刚刚"
-        case ..<3600: return "\(Int(s / 60))分钟前"
-        case ..<86400: return "\(Int(s / 3600))小时前"
-        case ..<604800: return "\(Int(s / 86400))天前"
+        case ..<60: return String(localized: "刚刚")
+        case ..<3600: return String(localized: "\(Int(s / 60))分钟前")
+        case ..<86400: return String(localized: "\(Int(s / 3600))小时前")
+        case ..<604800: return String(localized: "\(Int(s / 86400))天前")
         default:
             let c = Calendar.current.dateComponents([.year, .month, .day], from: self)
             let day = String(format: "%02d-%02d", c.month ?? 1, c.day ?? 1)

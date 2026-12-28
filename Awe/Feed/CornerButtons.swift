@@ -30,7 +30,7 @@ struct CornerButtons: View {
                 .onDisappear { press.corner = nil }
                 .onChange(of: isShown) { register() }
                 .accessibilityElement().accessibilityAddTraits(.isButton)
-                .accessibilityLabel(isOpen ? "收起工具" : "工具").accessibilityAction { press.tap() }
+                .accessibilityLabel(isOpen ? String(localized: "收起工具") : String(localized: "工具")).accessibilityAction { press.tap() }
             Button(action: action) {
                 Image(systemName: symbol)
                     .overlay(alignment: .topTrailing) {

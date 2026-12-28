@@ -21,9 +21,9 @@ extension DouyinBridge {
     static func manageResult(_ r: DYManageResp) -> DYActionResult {
         if r.statusCode == 8 || (r.msg ?? "").contains("未登录") { return .notLoggedIn }
         guard r.status == 200 else { return .failed(r.msg?.isEmpty == false ? r.msg! : "HTTP \(r.status)") }
-        guard let code = r.statusCode else { return .failed("操作失败，请稍后再试") }
+        guard let code = r.statusCode else { return .failed(L("操作失败，请稍后再试")) }
         if code == 0 { return .ok }
-        return .failed(r.msg?.isEmpty == false ? r.msg! : "操作失败（\(code)）")
+        return .failed(r.msg?.isEmpty == false ? r.msg! : L("操作失败（\(code)）"))
     }
 
     private func manage(_ js: String, _ args: [String: Any], tag: String) async throws -> DYManageResp {
@@ -37,7 +37,7 @@ extension DouyinBridge {
     /// 加入稍后再看（POST watchlater/upsert，action_type 1）。
     func addWatchLater(_ awemeID: String) async throws -> DYActionResult {
         let r = try await manage(Self.watchLaterAddJS, ["id": awemeID], tag: "watchlater-add")
-        if r.status == 200, r.statusCode == 4 { return .failed("稍后再看已达上限") }
+        if r.status == 200, r.statusCode == 4 { return .failed(L("稍后再看已达上限")) }
         return Self.manageResult(r)
     }
 
@@ -60,7 +60,7 @@ extension DouyinBridge {
                                  tag: block ? "block" : "unblock")
         let result = Self.manageResult(r)
         guard case .ok = result else { return result }
-        guard r.blockStatus == (block ? 1 : 0) else { return .failed("可能未生效，请到对方主页查看") }
+        guard r.blockStatus == (block ? 1 : 0) else { return .failed(L("可能未生效，请到对方主页查看")) }
         return .ok
     }
 

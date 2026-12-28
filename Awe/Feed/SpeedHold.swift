@@ -75,7 +75,7 @@ struct SpeedLabel: View {
             Image(systemName: locks ? "lock.fill" : "forward.fill").font(.footnote).contentTransition(.symbolEffect(.replace))
                 .frame(width: 20)
             Text(speed.speed).font(.title3.weight(.semibold)).monospacedDigit().contentTransition(.numericText(value: Double(speed)))
-            Text(locks ? "松手后保持" : "左右换挡，下滑锁定").font(.footnote).foregroundStyle(.white.opacity(0.65)).contentTransition(.opacity)
+            Text(locks ? String(localized: "松手后保持") : String(localized: "左右换挡，下滑锁定")).font(.footnote).foregroundStyle(.white.opacity(0.65)).contentTransition(.opacity)
         }
         .foregroundStyle(.white)
         .animation(.snappy(duration: 0.18), value: speed)

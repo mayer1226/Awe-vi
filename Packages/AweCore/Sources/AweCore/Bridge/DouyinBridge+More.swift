@@ -173,7 +173,7 @@ extension DouyinBridge {
     func noticeCounts() async throws -> [DYNoticeCount] {
         let d = try await call(Self.noticeCountJS, args: [:], attempts: 1)
         let p = try JSONDecoder().decode(DYNoticeCountPage.self, from: d)
-        if p.code == 8 { throw DYError.bad("抖音未登录") }
+                if p.code == 8 { throw DYError.bad(L("抖音未登录")) }
         guard p.status == 200 else { throw DYError.blocked(p.msg ?? "HTTP \(p.status)") }
         if let inter = p.inter, !inter.isEmpty {
             DYLiveModel.log("DDNOTICE groups " + inter.map { "\($0.type)=\($0.group)" }.joined(separator: ","))
@@ -188,7 +188,7 @@ extension DouyinBridge {
             DYLiveModel.log("DDNOTICE decode-fail group=\(group) \(String(describing: error).prefix(300))")
             throw error
         }
-        if p.code == 8 { throw DYError.bad("抖音未登录") }
+        if p.code == 8 { throw DYError.bad(L("抖音未登录")) }
         guard p.status == 200 else { throw DYError.blocked(p.msg ?? "HTTP \(p.status)") }
         DYLiveModel.log("DDNOTICE_FETCH group=\(group) markRead=\(markRead) min=\(minTime) n=\(p.items.count)\(p.msg.map { " msg=\($0)" } ?? "")")
         return (p.items, p.maxTime, p.hasMore)
@@ -217,10 +217,10 @@ extension DouyinBridge {
         if let sh = p.shape {
             DYLiveModel.log("DDDETAILSHAPE id=\(id) type=\(sh.t.map(String.init) ?? "-") media=\(sh.m.map(String.init) ?? "-") dur=\(Int(sh.dur ?? 0))ms wh=\(sh.wh ?? "-") play=\(sh.play ?? 0) gears=\(sh.gears ?? 0) img=\(sh.img ?? 0) img0=\(sh.img0 ?? "-") music=\(sh.music == true) keys=\(sh.keys ?? "")")
         }
-        if p.code == 8 { throw DYError.bad("抖音未登录") }
+        if p.code == 8 { throw DYError.bad(L("抖音未登录")) }
         guard p.status == 200, let item = p.item, item.play != nil || !item.images.isEmpty else {
             DYLiveModel.log("DDDETAIL fail id=\(id) http=\(p.status) code=\(p.code.map(String.init) ?? "-") msg=\(p.msg ?? "-") hasItem=\(p.item != nil)")
-            throw DYError.bad(p.msg?.isEmpty == false ? p.msg! : "打不开这条视频")
+            throw DYError.bad(p.msg?.isEmpty == false ? p.msg! : L("打不开这条视频"))
         }
         return item
     }
@@ -228,7 +228,7 @@ extension DouyinBridge {
     func userPosts(_ sec: String, cursor: String) async throws -> (items: [DYAweme], cursor: String, hasMore: Bool) {
         let d = try await call(Self.authorPostJS, args: ["sec": sec, "cursor": cursor], attempts: 1)
         let p = try JSONDecoder().decode(DYMoreList.self, from: d)
-        if p.code == 8 { throw DYError.bad("抖音未登录") }
+                if p.code == 8 { throw DYError.bad(L("抖音未登录")) }
         guard p.status == 200 else { throw DYError.blocked(p.msg ?? "HTTP \(p.status)") }
         return (p.items, p.cursor, p.hasMore)
     }
@@ -237,7 +237,7 @@ extension DouyinBridge {
     func followState(sec: String) async throws -> (followed: Bool, uid: String?, blocked: Bool) {
         let d = try await call(Self.followReadJS, args: ["sec": sec], attempts: 1)
         let p = try JSONDecoder().decode(DYFollowRead.self, from: d)
-        if p.code == 8 { throw DYError.bad("抖音未登录") }
+                if p.code == 8 { throw DYError.bad(L("抖音未登录")) }
         guard p.status == 200 else { throw DYError.blocked(p.msg ?? "HTTP \(p.status)") }
         return (p.follow > 0, p.uid, p.blocked ?? false)
     }
@@ -253,15 +253,15 @@ extension DouyinBridge {
             }
             uid = state.uid
         }
-        guard let uid, !uid.isEmpty else { return "作者信息加载失败" }
+        guard let uid, !uid.isEmpty else { return L("作者信息加载失败") }
         switch try await followUser(uid, follow: true) {
         case .ok:
             rememberFollow(author, followed: true)
             return nil
         case .notLoggedIn:
-            return "抖音未登录，请先登录"
+            return L("抖音未登录，请先登录")
         case .failed(let message):
-            return "关注失败：" + message
+            return L("关注失败：\(message)")
         }
     }
 
@@ -277,7 +277,7 @@ extension DouyinBridge {
         }
         if r.status == 200, (r.statusCode ?? 0) == 0 { return .ok }
         if r.statusCode == 8 || (r.msg ?? "").contains("未登录") { return .notLoggedIn }
-        return .failed(r.msg?.isEmpty == false ? r.msg! : "点赞失败（\(r.statusCode ?? r.status)）")
+        return .failed(r.msg?.isEmpty == false ? r.msg! : L("点赞失败（\(r.statusCode ?? r.status)）"))
     }
 
     /// 评论赞 / 取消赞。只在按钮点击时调用，测试不要打这条。
@@ -287,7 +287,7 @@ extension DouyinBridge {
         DYLiveModel.log("DDSEND comment-digg cid=\(cid) aweme=\(awemeID) digg_type=\(like ? 1 : 0) status=\(r.status) code=\(r.statusCode ?? -1) msg=\(r.msg ?? "-")")
         if r.status == 200, (r.statusCode ?? 0) == 0 { return .ok }
         if r.statusCode == 8 || (r.msg ?? "").contains("未登录") { return .notLoggedIn }
-        return .failed(r.msg?.isEmpty == false ? r.msg! : "点赞失败（\(r.statusCode ?? r.status)）")
+                return .failed(r.msg?.isEmpty == false ? r.msg! : L("点赞失败（\(r.statusCode ?? r.status)）"))
     }
 
     private static let noticeCountJS = #"""

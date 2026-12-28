@@ -198,18 +198,18 @@ public final class LiveChat {
         switch speaking {
         case .needsLogin: throw AweError.needsLogin
         case .unavailable(let why): throw AweError.failed(why)
-        case .loading: throw AweError.failed("正在连接，请稍后再发")
+        case .loading: throw AweError.failed(L("正在连接，请稍后再发"))
         case .ready: break
         }
-        guard let web = page.web else { throw AweError.failed("正在连接，请稍后再发") }
+        guard let web = page.web else { throw AweError.failed(L("正在连接，请稍后再发")) }
         let visit = visit
         let raw = try? await web.callAsyncJavaScript(DYLiveScripts.send, arguments: ["text": text], contentWorld: .page) as? String
         guard visit == self.visit else { return }
         guard let raw, let r = try? JSONSerialization.jsonObject(with: Data(raw.utf8)) as? [String: Any], let state = r["state"] as? String else {
-            throw AweError.failed("可能已发送，请查看聊天")
+            throw AweError.failed(L("可能已发送，请查看聊天"))
         }
         DYLiveModel.log("DDSEND live state=\(state) code=\(r["code"] ?? "-") hint=\(r["hint"] ?? "-")")
-        if state != "sent" { throw AweError.failed(r["message"] as? String ?? "可能已发送，请查看聊天") }
+        if state != "sent" { throw AweError.failed(r["message"] as? String ?? L("可能已发送，请查看聊天")) }
     }
 
     /// 双击点赞。连点攒在一起发，失败不提示也不重发

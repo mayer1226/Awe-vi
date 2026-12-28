@@ -60,11 +60,24 @@ enum DYImageXError: LocalizedError, Equatable {
 
     var errorDescription: String? {
         switch self {
-        case .tooLarge: "图片不能超过 10 MB"
-        case .empty: "图片是空的"
-        case .http(let step, let status): "图片上传失败（\(step) HTTP \(status)）"
-        case .server(let step, let code, let message): "图片上传失败（\(step) \(code)\(message.isEmpty ? "" : "：" + message)）"
-        case .malformed(let step): "图片上传失败（\(step)）"
+        case .tooLarge: L("图片不能超过 10 MB")
+        case .empty: L("图片是空的")
+        case .http(let step, let status): L("图片上传失败（\(Self.stepLabel(step)) HTTP \(status)）")
+        case .server(let step, let code, let message):
+            message.isEmpty
+                ? L("图片上传失败（\(Self.stepLabel(step)) \(code)）")
+                : L("图片上传失败（\(Self.stepLabel(step)) \(code)：\(message)）")
+        case .malformed(let step): L("图片上传失败（\(Self.stepLabel(step))）")
+        }
+    }
+
+    /// step 同时用于分支判断，只在展示时本地化
+    private static func stepLabel(_ step: String) -> String {
+        switch step {
+        case "申请": L("申请")
+        case "传图": L("传图")
+        case "提交": L("提交")
+        default: step
         }
     }
 }

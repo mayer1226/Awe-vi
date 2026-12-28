@@ -5,7 +5,7 @@ import SwiftUI
 enum Appearance: Int, CaseIterable {
     case system, light, dark
     static let key = "appearance"
-    var title: String { ["自动", "浅色", "深色"][rawValue] }
+    var title: String { [String(localized: "自动"), String(localized: "浅色"), String(localized: "深色")][rawValue] }
     var scheme: ColorScheme? { [nil, .light, .dark][rawValue] }
 }
 

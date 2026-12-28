@@ -123,8 +123,8 @@ extension Int {
         switch self {
         case ..<0: "0"
         case ..<10_000: String(self)
-        case ..<100_000_000: Self.trim(Double(self) / 10_000) + "万"
-        default: Self.trim(Double(self) / 100_000_000) + "亿"
+        case ..<100_000_000: String(localized: "\(Self.trim(Double(self) / 10_000))万")
+        default: String(localized: "\(Self.trim(Double(self) / 100_000_000))亿")
         }
     }
     private static func trim(_ v: Double) -> String {

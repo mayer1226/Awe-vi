@@ -27,7 +27,7 @@ public enum Quality: Hashable, Sendable {
 
     public var title: String {
         switch self {
-        case .auto: "自动"
+        case .auto: L("自动")
         case .lines(2160): "4K"
         case .lines(1440): "2K"
         case .lines(let n): "\(n)p"
@@ -186,6 +186,15 @@ public struct LiveRoom: Identifiable, Hashable, Sendable {
 public enum HotBoard: String, CaseIterable, Identifiable, Sendable {
     case hot = "抖音热榜", fun = "娱乐榜", society = "社会榜", seeding = "种草榜", challenge = "挑战榜"
     public var id: String { rawValue }
+    public var title: String {
+        switch self {
+        case .hot: L("抖音热榜")
+        case .fun: L("娱乐榜")
+        case .society: L("社会榜")
+        case .seeding: L("种草榜")
+        case .challenge: L("挑战榜")
+        }
+    }
     var query: (type: String, sub: String) {
         switch self {
         case .hot: ("0", "")
@@ -231,11 +240,11 @@ public struct Notice: Identifiable, Hashable, Sendable {
         case all, comments, likes, mentions, fans
         public var title: String {
             switch self {
-            case .all: "全部"
-            case .comments: "评论"
-            case .likes: "赞"
-            case .mentions: "提到我"
-            case .fans: "粉丝"
+            case .all: L("全部")
+            case .comments: L("评论")
+            case .likes: L("赞")
+            case .mentions: L("提到我")
+            case .fans: L("粉丝")
             }
         }
         var number: Int {
@@ -280,10 +289,10 @@ public enum Library: String, CaseIterable, Hashable, Sendable {
     case posts, likes, collects, history
     public var title: String {
         switch self {
-        case .posts: "作品"
-        case .likes: "喜欢"
-        case .collects: "收藏"
-        case .history: "历史"
+        case .posts: L("作品")
+        case .likes: L("喜欢")
+        case .collects: L("收藏")
+        case .history: L("历史")
         }
     }
     var kind: DYListKind {
@@ -301,7 +310,7 @@ public enum AweError: LocalizedError {
     case failed(String)
     public var errorDescription: String? {
         switch self {
-        case .needsLogin: "请先登录抖音"
+        case .needsLogin: L("请先登录抖音")
         case .failed(let m): m
         }
     }
@@ -309,8 +318,10 @@ public enum AweError: LocalizedError {
     static func from(_ e: Error) -> AweError {
         if let e = e as? AweError { return e }
         let m = e.localizedDescription
-        if m.contains("未登录") || m.contains("请先登录") { return .needsLogin }
-        if case DYError.blocked = e { return .failed("加载失败，请稍后重试") }
+        // 自己抛的「未登录」类提示已经翻译过，按译文比对
+        let own: [String.LocalizationValue] = ["未登录", "未登录抖音", "抖音未登录", "抖音未登录：登录后才能发图片评论", "抖音未登录：请在「我的」中登录后重试", "抖音未登录：搜索需要先登录，请在「我的」中登录后重试"]
+        if m.contains("未登录") || m.contains("请先登录") || own.contains(where: { L($0) == m }) { return .needsLogin }
+        if case DYError.blocked = e { return .failed(L("加载失败，请稍后重试")) }
         return .failed(m)
     }
 }

@@ -30,7 +30,7 @@ enum DYVideoQuality: String, CaseIterable, Identifiable {
     var id: String { rawValue }
     var title: String {
         switch self {
-        case .auto: "自动"
+        case .auto: L("自动")
         case .p2160: "4K"
         case .p1440: "2K"
         case .p1080: "1080p"

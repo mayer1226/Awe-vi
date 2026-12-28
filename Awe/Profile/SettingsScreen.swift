@@ -38,7 +38,7 @@ struct SettingsScreen: View {
                         HStack { Text("反馈"); Spacer(); Image(systemName: "arrow.up.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary) }
                     }
                     .foregroundStyle(.primary).accessibilityHint("在 GitHub 上打开")
-                    ShareFileButton(title: "导出诊断日志") { try await Diagnostics.export() }
+                    ShareFileButton(title: String(localized: "导出诊断日志")) { try await Diagnostics.export() }
                 }
                 Section {
                     VersionRow()
@@ -66,7 +66,7 @@ struct SettingsScreen: View {
         }
     }
 
-    private func picker(_ title: String, _ value: Binding<Quality>, _ save: @escaping (Quality) -> Void) -> some View {
+    private func picker(_ title: LocalizedStringKey, _ value: Binding<Quality>, _ save: @escaping (Quality) -> Void) -> some View {
         Picker(title, selection: value) { ForEach(QualityPreference.choices, id: \.self) { Text($0.title).tag($0) } }
             .onChange(of: value.wrappedValue) { _, q in save(q) }
     }
@@ -97,7 +97,7 @@ private struct StreamSettings: View {
                     let isOn = order.shown.contains(s)
                     HStack(spacing: 14) {
                         Image(systemName: "line.3.horizontal").foregroundStyle(.tertiary)
-                        Toggle(s == .nearby ? "同城" : s.title, isOn: Binding(get: { isOn }, set: { order.show(s, $0) })).tint(.green)
+                        Toggle(s == .nearby ? String(localized: "同城") : s.title, isOn: Binding(get: { isOn }, set: { order.show(s, $0) })).tint(.green)
                     }
                         // 至少留一个
                         .disabled(isOn && order.shown.count == 1)

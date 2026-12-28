@@ -26,14 +26,14 @@ struct ShareSheet: View {
         ScrollView {
             VStack(spacing: 22) {
                 HStack(spacing: 12) {
-                    Button { UIPasteboard.general.url = post.webURL; finish("链接已拷贝") } label: { pill("拷贝链接", "link") }
+                    Button { UIPasteboard.general.url = post.webURL; finish(String(localized: "链接已拷贝")) } label: { pill("拷贝链接", "link") }
                     ShareLink(item: post.webURL) { pill("更多", "square.and.arrow.up") }
                 }
                 .buttonStyle(.plain)
                 if client.session != .signedIn {
                     Button("登录后可发给好友") { router.showsLogin = true }.font(.subheadline).foregroundStyle(.secondary).padding(.vertical, 24)
                 } else if people.isEmpty {
-                    Group { if Inbox.shared.hasLoaded { Text(Inbox.shared.error ?? "暂无最近联系人").foregroundStyle(.secondary) } else { ProgressView() } }.padding(.vertical, 24)
+                    Group { if Inbox.shared.hasLoaded { Text(Inbox.shared.error ?? String(localized: "暂无最近联系人")).foregroundStyle(.secondary) } else { ProgressView() } }.padding(.vertical, 24)
                 } else {
                     if !last.isEmpty { again(last) }
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: 72), spacing: 8)], spacing: 16) {
@@ -68,7 +68,7 @@ struct ShareSheet: View {
         .task { await Inbox.shared.refresh(minInterval: 60) }
     }
 
-    private func pill(_ text: String, _ symbol: String) -> some View {
+    private func pill(_ text: LocalizedStringKey, _ symbol: String) -> some View {
         Label(text, systemImage: symbol).font(.subheadline.weight(.medium))
             .frame(maxWidth: .infinity, minHeight: 48)
             .background(.primary.opacity(0.1), in: .capsule).contentShape(.capsule)
@@ -85,7 +85,7 @@ struct ShareSheet: View {
                 Text(Self.names(last)).font(.subheadline.weight(.medium)).lineLimit(1)
             }
             Spacer(minLength: 0)
-            Button(last.count > 1 ? "一起发送" : "发送") { send(last) }
+            Button(last.count > 1 ? String(localized: "一起发送") : String(localized: "发送")) { send(last) }
                 .font(.subheadline.weight(.semibold)).buttonStyle(.bordered).buttonBorderShape(.capsule).foregroundStyle(.primary)
                 .allowsHitTesting(steps.isEmpty)
         }
@@ -102,7 +102,7 @@ struct ShareSheet: View {
                     if steps.isEmpty {
                         TextField("给\(Self.names(chosen))留言", text: $note).focused($typing).submitLabel(.send).onSubmit { send(chosen) }
                     } else {
-                        Text(isDone ? "已发送给\(Self.names(chosen))" : isSending ? "正在发送给\(Self.names(chosen))" : "\(steps.values.count { $0 == .failed }) 人发送失败")
+                        Text(isDone ? String(localized: "已发送给\(Self.names(chosen))") : isSending ? String(localized: "正在发送给\(Self.names(chosen))") : String(localized: "\(steps.values.count { $0 == .failed }) 人发送失败"))
                             .contentTransition(.opacity).frame(maxWidth: .infinity, alignment: .leading)
                     }
                 }
@@ -112,7 +112,7 @@ struct ShareSheet: View {
                     ZStack {
                         if isSending { ProgressView().tint(.black) }
                         else if isDone { Image(systemName: "checkmark").fontWeight(.bold).transition(.scale.combined(with: .opacity)) }
-                        else { Text(steps.isEmpty ? "发送" : "重试").fontWeight(.semibold) }
+                        else { Text(steps.isEmpty ? String(localized: "发送") : String(localized: "重试")).fontWeight(.semibold) }
                     }
                     .foregroundStyle(.black).frame(minWidth: 40).frame(height: 30)
                 }
@@ -144,7 +144,7 @@ struct ShareSheet: View {
     }
 
     private static func names(_ list: [Conversation]) -> String {
-        list.count > 1 ? "\(list[0].name)等 \(list.count) 人" : list.first?.name ?? ""
+        list.count > 1 ? String(localized: "\(list[0].name)等 \(list.count) 人") : list.first?.name ?? ""
     }
 
     private func retry() {
@@ -183,7 +183,7 @@ struct ShareSheet: View {
             } else if isOpen {
                 try? await Task.sleep(for: .seconds(0.9))
                 dismiss()
-            } else { router.say("已发送给\(Self.names(list))") }
+            } else { router.say(String(localized: "已发送给\(Self.names(list))")) }
         }
     }
 

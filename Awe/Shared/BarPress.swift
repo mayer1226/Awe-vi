@@ -79,7 +79,7 @@ struct BarPress: UIViewControllerRepresentable {
             let frame = hit.convert(hit.bounds, to: view)
             press.touched = CGPoint(x: frame.midX, y: frame.midY)
             // 不是工具的，系统自己会处理
-            guard ["工具", "收起工具"].contains(hit.accessibilityLabel ?? "") || toolsFrame?.contains(touch.location(in: view)) == true else { return false }
+            guard [String(localized: "工具"), String(localized: "收起工具")].contains(hit.accessibilityLabel ?? "") || toolsFrame?.contains(touch.location(in: view)) == true else { return false }
             press.center = CGPoint(x: frame.midX, y: frame.midY)
             return true
         }

@@ -69,12 +69,12 @@ extension DouyinBridge {
     func commentUploadCredential() async throws -> DYImageXCredential {
         let d = try await call(Self.commentUploadAuthJS, args: [:], attempts: 1)
         let r = try JSONDecoder().decode(DYUploadAuthResp.self, from: d)
-        if r.code == 8 { throw DYError.bad("抖音未登录：登录后才能发图片评论") }
+        if r.code == 8 { throw DYError.bad(L("抖音未登录：登录后才能发图片评论")) }
         guard r.status == 200 else { throw DYError.blocked(r.msg ?? "HTTP \(r.status)") }
         guard (r.code ?? -1) == 0,
               let ak = r.ak, !ak.isEmpty, let sk = r.sk, !sk.isEmpty,
               let token = r.token, !token.isEmpty, let sid = r.sid, !sid.isEmpty
-        else { throw DYError.bad(r.msg?.isEmpty == false ? r.msg! : "图片上传失败（\(r.code ?? -1)）") }
+        else { throw DYError.bad(r.msg?.isEmpty == false ? r.msg! : L("图片上传失败（\(r.code ?? -1)）")) }
         return DYImageXCredential(accessKeyID: ak, secretAccessKey: sk, sessionToken: token, serviceID: sid,
                                   serverTime: r.now.flatMap { $0 > 0 ? Date(timeIntervalSince1970: $0) : nil })
     }

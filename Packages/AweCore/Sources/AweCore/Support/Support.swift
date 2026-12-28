@@ -18,7 +18,7 @@ enum DYMedia {
 
 /// 单个评论接口 code 8 只说明这次写入要求验证，不证明整个账号会话已失效。
 struct DYLoginExpired: LocalizedError {
-    var errorDescription: String? { "评论发送失败，请稍后再试" }
+    var errorDescription: String? { L("评论发送失败，请稍后再试") }
 }
 
 /// 不能把「结果未知」说成失败：抖音可能已经收下了

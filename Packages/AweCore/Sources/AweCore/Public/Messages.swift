@@ -48,10 +48,10 @@ public struct Conversation: Identifiable, Hashable, Sendable, Codable {
         id = c.id
         isGroup = c.type == 2
         let title = isGroup ? c.name : user?.name ?? ""
-        name = title.isEmpty ? (isGroup ? "群聊" : "抖音用户") : title
+        name = title.isEmpty ? (isGroup ? L("群聊") : L("抖音用户")) : title
         avatar = (isGroup ? c.avatar : user?.avatar).flatMap { $0.isEmpty ? nil : URL(string: $0) }
         let mine = isGroup && c.last?.sender == me && me > 0
-        preview = c.last.map { (mine ? "我：" : "") + $0.preview } ?? ""
+        preview = c.last.map { (mine ? L("我：") : "") + $0.preview } ?? ""
         date = c.last.map { Date(timeIntervalSince1970: Double($0.createdMS) / 1000) }
         unread = c.unread
         isPinned = c.pinned
@@ -66,7 +66,7 @@ public struct Conversation: Identifiable, Hashable, Sendable, Codable {
     init(_ s: DYIMStranger, user: DYIMUser?) {
         id = s.id
         isGroup = false
-        name = user.flatMap { $0.name.isEmpty ? nil : $0.name } ?? "抖音用户"
+        name = user.flatMap { $0.name.isEmpty ? nil : $0.name } ?? L("抖音用户")
         avatar = user.flatMap { URL(string: $0.avatar) }
         preview = s.last?.preview ?? ""
         date = s.last.map { Date(timeIntervalSince1970: Double($0.createdMS) / 1000) }
@@ -160,7 +160,7 @@ public final class Inbox {
         } catch {
             guard !Task.isCancelled, generation == AweClient.shared.generation else { return }
             hasLoaded = true
-            if case DYIMError.noLogin = error { self.error = "登录已失效，请重新登录" } else if conversations.isEmpty { self.error = "暂时无法加载，请稍后重试" }
+            if case DYIMError.noLogin = error { self.error = L("登录已失效，请重新登录") } else if conversations.isEmpty { self.error = L("暂时无法加载，请稍后重试") }
         }
     }
 
@@ -318,7 +318,7 @@ public struct ChatMessage: Identifiable, Equatable, Sendable {
         case .sticker(let u, let w, let h): body = .sticker(u, aspect: ratio(w, h, 1))
         case .image(let u, let w, let h, let k): body = .image(u, key: k, aspect: ratio(w, h, 0.75))
         case .video(let id, let u, let t, let a, let w, let h): body = .post(id: id, cover: u, title: t, author: a, aspect: ratio(w, h, 9.0 / 16))
-        case .recalled: body = .system("消息已撤回")
+        case .recalled: body = .system(L("消息已撤回"))
         case .system(let t): body = .system(t)
         case .unsupported: body = .unsupported
         }
@@ -399,7 +399,7 @@ public final class Chat {
                 if await AweClient.shared.stillSignedIn() { return }
                 needsLogin = true
             }
-            if raw.isEmpty { self.error = needsLogin ? "登录已失效，请重新登录" : "暂时无法加载，请稍后重试" }
+            if raw.isEmpty { self.error = needsLogin ? L("登录已失效，请重新登录") : L("暂时无法加载，请稍后重试") }
         }
     }
 

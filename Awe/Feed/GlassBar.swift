@@ -127,10 +127,10 @@ struct GlassBar: View {
                 if canFlip { PageCount(clock: pool.clock).frame(maxWidth: .infinity).padding(.trailing, 14) }
                 if canScrub {
                     PlayedTime(clock: pool.clock).frame(maxWidth: .infinity)
-                    Button(pool.clock.isPaused ? "播放" : "暂停", systemImage: pool.clock.isPaused ? "play.fill" : "pause.fill") { pool.togglePause() }.buttonStyle(CleanKey())
+                    Button(pool.clock.isPaused ? String(localized: "播放") : String(localized: "暂停"), systemImage: pool.clock.isPaused ? "play.fill" : "pause.fill") { pool.togglePause() }.buttonStyle(CleanKey())
                     Menu {
                         Picker("倍速", selection: Binding(get: { pool.rate }, set: { pool.rate = $0 })) {
-                            ForEach(Set([0.5, 0.75, 1, 1.25, 1.5, 2, 3, pool.rate] as [Float]).sorted(), id: \.self) { Text($0 == 1 ? "正常" : $0.speed).tag($0) }
+                            ForEach(Set([0.5, 0.75, 1, 1.25, 1.5, 2, 3, pool.rate] as [Float]).sorted(), id: \.self) { Text($0 == 1 ? String(localized: "正常") : $0.speed).tag($0) }
                         }
                     } label: {
                         Text(pool.rate.speed).font(.footnote.weight(.semibold)).monospacedDigit().frame(width: 46, height: 44).contentShape(.rect)
@@ -195,7 +195,7 @@ struct PostMeta: View {
     }
 
     private var parts: [String] {
-        if let live = post.live { return [live.viewers.isEmpty ? "直播中" : "\(live.viewers)人在看"] }
+        if let live = post.live { return [live.viewers.isEmpty ? String(localized: "直播中") : String(localized: "\(live.viewers)人在看")] }
         return [post.published?.relative, Places.known(post) ?? place, declares ? post.declaration : nil].compactMap { $0 }
     }
 }

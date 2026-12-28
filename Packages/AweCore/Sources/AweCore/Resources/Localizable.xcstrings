@@ -1,0 +1,1826 @@
+{
+  "sourceLanguage": "zh-Hans",
+  "strings": {
+    "%@ 发布": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đăng %@"
+          }
+        }
+      }
+    },
+    "%@万": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ vạn"
+          }
+        }
+      }
+    },
+    "%lld分钟前发布": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đăng %lld phút trước"
+          }
+        }
+      }
+    },
+    "%lld天前发布": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đăng %lld ngày trước"
+          }
+        }
+      }
+    },
+    "%lld小时前发布": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đăng %lld giờ trước"
+          }
+        }
+      }
+    },
+    "[图片]": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Ảnh]"
+          }
+        }
+      }
+    },
+    "[已撤回]": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Đã thu hồi]"
+          }
+        }
+      }
+    },
+    "[打招呼] %@": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Chào hỏi] %@"
+          }
+        }
+      }
+    },
+    "[消息]": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Tin nhắn]"
+          }
+        }
+      }
+    },
+    "[直播] %@": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Trực tiếp] %@"
+          }
+        }
+      }
+    },
+    "[系统消息]": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Tin nhắn hệ thống]"
+          }
+        }
+      }
+    },
+    "[群通知]": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Thông báo nhóm]"
+          }
+        }
+      }
+    },
+    "[表情]": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Nhãn dán]"
+          }
+        }
+      }
+    },
+    "[视频]": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Video]"
+          }
+        }
+      }
+    },
+    "[视频] %@": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Video] %@"
+          }
+        }
+      }
+    },
+    "上一条直播发言仍在确认中，请勿重复提交": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bình luận trước vẫn đang được xác nhận, vui lòng không gửi lặp lại"
+          }
+        }
+      }
+    },
+    "下载失败，请稍后重试": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tải xuống thất bại, vui lòng thử lại sau"
+          }
+        }
+      }
+    },
+    "为主播点赞了": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "đã thích chủ phòng"
+          }
+        }
+      }
+    },
+    "二维码加载失败": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không tải được mã QR"
+          }
+        }
+      }
+    },
+    "二维码加载失败，请检查网络": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không tải được mã QR, vui lòng kiểm tra mạng"
+          }
+        }
+      }
+    },
+    "二维码已过期": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mã QR đã hết hạn"
+          }
+        }
+      }
+    },
+    "二维码更新失败，请重试": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Làm mới mã QR thất bại, vui lòng thử lại"
+          }
+        }
+      }
+    },
+    "会话信息": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thông tin cuộc trò chuyện"
+          }
+        }
+      }
+    },
+    "传图": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tải ảnh"
+          }
+        }
+      }
+    },
+    "作品": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video"
+          }
+        }
+      }
+    },
+    "作者信息加载失败": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không tải được thông tin tác giả"
+          }
+        }
+      }
+    },
+    "全部": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tất cả"
+          }
+        }
+      }
+    },
+    "关注了主播": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "đã theo dõi chủ phòng"
+          }
+        }
+      }
+    },
+    "关注失败：%@": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Theo dõi không thành công: %@"
+          }
+        }
+      }
+    },
+    "凭据已失效": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thông tin đăng nhập đã hết hạn"
+          }
+        }
+      }
+    },
+    "分享了直播间": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "đã chia sẻ phòng trực tiếp"
+          }
+        }
+      }
+    },
+    "分享失败，请稍后重试": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chia sẻ thất bại, vui lòng thử lại sau"
+          }
+        }
+      }
+    },
+    "刚刚发布": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vừa đăng"
+          }
+        }
+      }
+    },
+    "加载失败（%lld）": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tải không thành công (%lld)"
+          }
+        }
+      }
+    },
+    "加载失败，请稍后重试": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tải không thành công, vui lòng thử lại sau"
+          }
+        }
+      }
+    },
+    "加载超时": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tải quá thời gian"
+          }
+        }
+      }
+    },
+    "历史": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lịch sử"
+          }
+        }
+      }
+    },
+    "发送失败（%@）": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gửi thất bại (%@)"
+          }
+        }
+      }
+    },
+    "发送失败（HTTP %lld / %lld）": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gửi không thành công (HTTP %lld / %lld)"
+          }
+        }
+      }
+    },
+    "发送失败，请稍后重试": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gửi thất bại, vui lòng thử lại sau"
+          }
+        }
+      }
+    },
+    "取二维码失败：%@": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lấy mã QR thất bại: %@"
+          }
+        }
+      }
+    },
+    "取消": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hủy"
+          }
+        }
+      }
+    },
+    "可能已发送，请到消息中查看": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Có thể đã gửi, hãy kiểm tra trong Tin nhắn"
+          }
+        }
+      }
+    },
+    "可能已发送，请刷新评论查看": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Có thể đã gửi, hãy làm mới bình luận để kiểm tra"
+          }
+        }
+      }
+    },
+    "可能已发送，请查看聊天": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Có thể đã gửi, hãy kiểm tra khung chat"
+          }
+        }
+      }
+    },
+    "可能已发送，请查看聊天记录": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Có thể đã gửi, hãy xem lại lịch sử trò chuyện"
+          }
+        }
+      }
+    },
+    "可能未生效，请到对方主页查看": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Có thể chưa có hiệu lực, hãy vào trang cá nhân của họ để kiểm tra"
+          }
+        }
+      }
+    },
+    "合集": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bộ sưu tập"
+          }
+        }
+      }
+    },
+    "同城没有返回内容": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quanh bạn không trả về nội dung"
+          }
+        }
+      }
+    },
+    "喜欢": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thích"
+          }
+        }
+      }
+    },
+    "回复加载失败": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không tải được phản hồi"
+          }
+        }
+      }
+    },
+    "图片上传失败（%@ %@）": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tải ảnh lên không thành công (%@ %@)"
+          }
+        }
+      }
+    },
+    "图片上传失败（%@ %@：%@）": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tải ảnh lên không thành công (%@ %@: %@)"
+          }
+        }
+      }
+    },
+    "图片上传失败（%@ HTTP %lld）": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tải ảnh lên không thành công (%@ HTTP %lld)"
+          }
+        }
+      }
+    },
+    "图片上传失败（%@）": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tải ảnh lên không thành công (%@)"
+          }
+        }
+      }
+    },
+    "图片上传失败（%lld）": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tải ảnh lên không thành công (%lld)"
+          }
+        }
+      }
+    },
+    "图片不能超过 10 MB": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ảnh không được vượt quá 10 MB"
+          }
+        }
+      }
+    },
+    "图片无法读取": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không đọc được ảnh"
+          }
+        }
+      }
+    },
+    "图片是空的": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ảnh trống"
+          }
+        }
+      }
+    },
+    "娱乐榜": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thịnh hành giải trí"
+          }
+        }
+      }
+    },
+    "安全验证": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xác minh bảo mật"
+          }
+        }
+      }
+    },
+    "完成": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xong"
+          }
+        }
+      }
+    },
+    "官网编辑器未接受输入，内容已保留": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trình soạn thảo của trang chính thức không nhận nội dung nhập, nội dung vẫn được giữ lại"
+          }
+        }
+      }
+    },
+    "官网输入内容未同步，已取消提交": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nội dung nhập chưa được đồng bộ với trang chính thức, đã hủy gửi"
+          }
+        }
+      }
+    },
+    "导入失败，请重试": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nhập thất bại, vui lòng thử lại"
+          }
+        }
+      }
+    },
+    "已取消验证": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã hủy xác minh"
+          }
+        }
+      }
+    },
+    "广告": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quảng cáo"
+          }
+        }
+      }
+    },
+    "我的收藏夹": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thư mục Lưu của tôi"
+          }
+        }
+      }
+    },
+    "我：": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tôi: "
+          }
+        }
+      }
+    },
+    "打不开这条视频": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không mở được video này"
+          }
+        }
+      }
+    },
+    "找不到会话": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không tìm thấy cuộc trò chuyện"
+          }
+        }
+      }
+    },
+    "抖音未登录": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chưa đăng nhập Douyin"
+          }
+        }
+      }
+    },
+    "抖音未登录，请先登录": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chưa đăng nhập Douyin, vui lòng đăng nhập trước"
+          }
+        }
+      }
+    },
+    "抖音未登录：搜索需要先登录，请在「我的」中登录后重试": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chưa đăng nhập Douyin: cần đăng nhập để tìm kiếm, hãy đăng nhập trong mục \"Tôi\" rồi thử lại"
+          }
+        }
+      }
+    },
+    "抖音未登录：登录后才能发图片评论": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chưa đăng nhập Douyin: đăng nhập để gửi bình luận kèm ảnh"
+          }
+        }
+      }
+    },
+    "抖音未登录：请在「我的」中登录后重试": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chưa đăng nhập Douyin: hãy đăng nhập trong mục \"Tôi\" rồi thử lại"
+          }
+        }
+      }
+    },
+    "抖音热榜": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thịnh hành Douyin"
+          }
+        }
+      }
+    },
+    "抖音用户": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Người dùng Douyin"
+          }
+        }
+      }
+    },
+    "抖音给的验证信息无法识别": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không nhận dạng được thông tin xác minh do Douyin cung cấp"
+          }
+        }
+      }
+    },
+    "抖音网页没加载完": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trang web Douyin chưa tải xong"
+          }
+        }
+      }
+    },
+    "抖音网页版本变了，找不到身份验证组件": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phiên bản web Douyin đã thay đổi, không tìm thấy thành phần xác minh danh tính"
+          }
+        }
+      }
+    },
+    "抖音返回空响应": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Douyin trả về phản hồi trống"
+          }
+        }
+      }
+    },
+    "挑战榜": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thịnh hành thử thách"
+          }
+        }
+      }
+    },
+    "提交": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "xác nhận"
+          }
+        }
+      }
+    },
+    "提到我": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nhắc đến tôi"
+          }
+        }
+      }
+    },
+    "搜索失败，请稍后再试": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tìm kiếm không thành công, vui lòng thử lại sau"
+          }
+        }
+      }
+    },
+    "搜索暂不可用（%lld）": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tìm kiếm tạm thời không khả dụng (%lld)"
+          }
+        }
+      }
+    },
+    "搜索请求超时，请稍后重试": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yêu cầu tìm kiếm hết thời gian, vui lòng thử lại sau"
+          }
+        }
+      }
+    },
+    "搜索连接失败，请稍后重试": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kết nối tìm kiếm không thành công, vui lòng thử lại sau"
+          }
+        }
+      }
+    },
+    "操作失败（%lld）": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thao tác không thành công (%lld)"
+          }
+        }
+      }
+    },
+    "操作失败，请稍后再试": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thao tác không thành công, vui lòng thử lại sau"
+          }
+        }
+      }
+    },
+    "收藏": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lưu"
+          }
+        }
+      }
+    },
+    "新朋友": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bạn mới"
+          }
+        }
+      }
+    },
+    "无二维码": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không có mã QR"
+          }
+        }
+      }
+    },
+    "无法打开验证页面": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không thể mở trang xác minh"
+          }
+        }
+      }
+    },
+    "无法读取凭据": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không thể đọc thông tin xác thực"
+          }
+        }
+      }
+    },
+    "暂时无法分享给对方": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tạm thời không thể chia sẻ cho người này"
+          }
+        }
+      }
+    },
+    "暂时无法加载，请稍后重试": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tạm thời không tải được, vui lòng thử lại sau"
+          }
+        }
+      }
+    },
+    "暂时无法附带留言": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tạm thời không thể kèm lời nhắn"
+          }
+        }
+      }
+    },
+    "未收到直播平台确认，请先查看聊天记录，勿连续重发": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chưa nhận được xác nhận từ nền tảng trực tiếp, hãy xem lại khung chat trước, đừng gửi lại liên tục"
+          }
+        }
+      }
+    },
+    "未收到结果": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chưa nhận được kết quả"
+          }
+        }
+      }
+    },
+    "未登录": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chưa đăng nhập"
+          }
+        }
+      }
+    },
+    "未登录抖音": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chưa đăng nhập Douyin"
+          }
+        }
+      }
+    },
+    "来了": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "đã vào"
+          }
+        }
+      }
+    },
+    "正在加载…": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang tải…"
+          }
+        }
+      }
+    },
+    "正在加载，请稍后再试": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang tải, vui lòng thử lại sau"
+          }
+        }
+      }
+    },
+    "正在发送验证码…": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang gửi mã xác minh…"
+          }
+        }
+      }
+    },
+    "正在发送，请稍候": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang gửi, vui lòng đợi"
+          }
+        }
+      }
+    },
+    "正在向 %@ 发送验证码…": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang gửi mã xác minh đến %@…"
+          }
+        }
+      }
+    },
+    "正在连接，请稍后再发": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang kết nối, vui lòng gửi lại sau"
+          }
+        }
+      }
+    },
+    "没有可上报的消息": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không có tin nhắn nào để báo đã đọc"
+          }
+        }
+      }
+    },
+    "消息加载失败（%@）": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không tải được tin nhắn (%@)"
+          }
+        }
+      }
+    },
+    "消息已撤回": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tin nhắn đã được thu hồi"
+          }
+        }
+      }
+    },
+    "点赞失败（%lld）": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thích không thành công (%lld)"
+          }
+        }
+      }
+    },
+    "点赞失败，请稍后重试": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thích không thành công, vui lòng thử lại sau"
+          }
+        }
+      }
+    },
+    "申请": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "yêu cầu"
+          }
+        }
+      }
+    },
+    "登录失败（%lld）": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đăng nhập thất bại (%lld)"
+          }
+        }
+      }
+    },
+    "登录失败，请重新获取验证码": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đăng nhập thất bại, vui lòng lấy lại mã xác minh"
+          }
+        }
+      }
+    },
+    "登录失败，请重试": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đăng nhập thất bại, vui lòng thử lại"
+          }
+        }
+      }
+    },
+    "登录已失效，请重新登录": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phiên đăng nhập đã hết hạn, vui lòng đăng nhập lại"
+          }
+        }
+      }
+    },
+    "登录未完成，请重试": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đăng nhập chưa hoàn tất, vui lòng thử lại"
+          }
+        }
+      }
+    },
+    "登录票据未就绪": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vé đăng nhập chưa sẵn sàng"
+          }
+        }
+      }
+    },
+    "直播已结束": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buổi trực tiếp đã kết thúc"
+          }
+        }
+      }
+    },
+    "直播已结束或线路不可用": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buổi trực tiếp đã kết thúc hoặc đường truyền không khả dụng"
+          }
+        }
+      }
+    },
+    "直播平台拒绝了发言": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nền tảng trực tiếp đã từ chối bình luận"
+          }
+        }
+      }
+    },
+    "直播数据无法解析": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không thể đọc dữ liệu trực tiếp"
+          }
+        }
+      }
+    },
+    "直播线路获取失败": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không lấy được đường phát trực tiếp"
+          }
+        }
+      }
+    },
+    "直播间暂不能发言，请查看官网限制提示": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hiện chưa thể bình luận trong phòng trực tiếp, vui lòng xem thông báo hạn chế trên trang chính thức"
+          }
+        }
+      }
+    },
+    "短剧": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phim ngắn"
+          }
+        }
+      }
+    },
+    "确认超时，请重新扫码": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xác nhận quá thời gian, vui lòng quét lại mã"
+          }
+        }
+      }
+    },
+    "礼物": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "quà"
+          }
+        }
+      }
+    },
+    "社会榜": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thịnh hành xã hội"
+          }
+        }
+      }
+    },
+    "私密作品": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tác phẩm riêng tư"
+          }
+        }
+      }
+    },
+    "种草榜": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thịnh hành review"
+          }
+        }
+      }
+    },
+    "稍后再看": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xem sau"
+          }
+        }
+      }
+    },
+    "稍后再看已达上限": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Danh sách Xem sau đã đầy"
+          }
+        }
+      }
+    },
+    "粉丝": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Người theo dõi"
+          }
+        }
+      }
+    },
+    "网络不稳定，请重试": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mạng không ổn định, vui lòng thử lại"
+          }
+        }
+      }
+    },
+    "网络异常（%lld）": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lỗi mạng (%lld)"
+          }
+        }
+      }
+    },
+    "网络连接失败": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kết nối mạng thất bại"
+          }
+        }
+      }
+    },
+    "网络连接失败，请稍后重试": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kết nối mạng không thành công, vui lòng thử lại sau"
+          }
+        }
+      }
+    },
+    "网页未就绪": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trang web chưa sẵn sàng"
+          }
+        }
+      }
+    },
+    "群聊": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nhóm chat"
+          }
+        }
+      }
+    },
+    "自动": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tự động"
+          }
+        }
+      }
+    },
+    "视频": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video"
+          }
+        }
+      }
+    },
+    "视频已发送，留言发送失败": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã gửi video nhưng gửi lời nhắn thất bại"
+          }
+        }
+      }
+    },
+    "视频已发送，留言可能未送达": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã gửi video, lời nhắn có thể chưa được gửi tới"
+          }
+        }
+      }
+    },
+    "评论": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bình luận"
+          }
+        }
+      }
+    },
+    "评论加载失败": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không tải được bình luận"
+          }
+        }
+      }
+    },
+    "评论区连接中，请等待输入框加载完成": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang kết nối khu bình luận, vui lòng đợi ô nhập tải xong"
+          }
+        }
+      }
+    },
+    "评论发送失败（%lld）": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gửi bình luận không thành công (%lld)"
+          }
+        }
+      }
+    },
+    "评论发送失败，请稍后再试": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gửi bình luận không thành công, vui lòng thử lại sau"
+          }
+        }
+      }
+    },
+    "评论发送失败，请稍后重试": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gửi bình luận không thành công, vui lòng thử lại sau"
+          }
+        }
+      }
+    },
+    "评论：%@": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bình luận: %@"
+          }
+        }
+      }
+    },
+    "该作品无法保存": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không thể lưu video này"
+          }
+        }
+      }
+    },
+    "请先完成安全验证": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vui lòng hoàn tất xác minh bảo mật trước"
+          }
+        }
+      }
+    },
+    "请先登录抖音": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vui lòng đăng nhập Douyin trước"
+          }
+        }
+      }
+    },
+    "请先获取验证码": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vui lòng lấy mã xác minh trước"
+          }
+        }
+      }
+    },
+    "请按提示完成验证": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vui lòng làm theo hướng dẫn để hoàn tất xác minh"
+          }
+        }
+      }
+    },
+    "请输入短信验证码": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vui lòng nhập mã xác minh qua SMS"
+          }
+        }
+      }
+    },
+    "读取作者信息失败": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không đọc được thông tin tác giả"
+          }
+        }
+      }
+    },
+    "赞": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thích"
+          }
+        }
+      }
+    },
+    "身份令牌未下发": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chưa nhận được mã xác thực danh tính"
+          }
+        }
+      }
+    },
+    "身份验证": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xác minh danh tính"
+          }
+        }
+      }
+    },
+    "身份验证出错": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lỗi xác minh danh tính"
+          }
+        }
+      }
+    },
+    "身份验证未通过": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xác minh danh tính không thành công"
+          }
+        }
+      }
+    },
+    "身份验证组件初始化失败": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Khởi tạo thành phần xác minh danh tính thất bại"
+          }
+        }
+      }
+    },
+    "返回为空": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không có dữ liệu trả về"
+          }
+        }
+      }
+    },
+    "这个直播间暂时没有可播放的线路": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phòng trực tiếp này tạm thời chưa có đường phát"
+          }
+        }
+      }
+    },
+    "退出失败，请重试": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đăng xuất thất bại, vui lòng thử lại"
+          }
+        }
+      }
+    },
+    "送出了 %@": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "đã tặng %@"
+          }
+        }
+      }
+    },
+    "重燃中": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang nhóm lại lửa"
+          }
+        }
+      }
+    },
+    "需要安全验证，请改用扫码登录": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cần xác minh bảo mật, vui lòng dùng đăng nhập bằng quét mã"
+          }
+        }
+      }
+    },
+    "音乐": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nhạc"
+          }
+        }
+      }
+    },
+    "页面请求无返回": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trang không phản hồi yêu cầu"
+          }
+        }
+      }
+    },
+    "验证失败（%lld）": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xác minh thất bại (%lld)"
+          }
+        }
+      }
+    },
+    "验证服务无响应": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dịch vụ xác minh không phản hồi"
+          }
+        }
+      }
+    },
+    "验证未完成：%@": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chưa hoàn tất xác minh: %@"
+          }
+        }
+      }
+    },
+    "验证码发送失败": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gửi mã xác minh thất bại"
+          }
+        }
+      }
+    },
+    "验证码发送失败（%lld）": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gửi mã xác minh thất bại (%lld)"
+          }
+        }
+      }
+    },
+    "验证码已发送": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã gửi mã xác minh"
+          }
+        }
+      }
+    },
+    "验证码已发送至 %@": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã gửi mã xác minh đến %@"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

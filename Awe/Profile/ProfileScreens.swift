@@ -88,7 +88,7 @@ struct AuthorScreen: View {
                     if !client.isMe(author) {
                         Button("私信", systemImage: "bubble") { message() }
                             .labelStyle(.iconOnly).fontWeight(.semibold).buttonStyle(.bordered).buttonBorderShape(.circle).foregroundStyle(.primary)
-                        Button(followed ? "已关注" : "关注") { toggle() }
+                        Button(followed ? String(localized: "已关注") : String(localized: "关注")) { toggle() }
                             .font(.subheadline.weight(.semibold))
                             .buttonStyle(.bordered)
                             .buttonBorderShape(.capsule)
@@ -165,7 +165,7 @@ struct ProfileHeader<Action: View>: View {
         .animation(.smooth(duration: 0.25), value: profile?.followers)
     }
 
-    private func stat(_ n: Int?, _ label: String) -> some View {
+    private func stat(_ n: Int?, _ label: LocalizedStringKey) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 4) {
             Text(n?.short ?? "–").font(.headline.monospacedDigit()).contentTransition(.numericText())
             Text(label).font(.subheadline).foregroundStyle(.secondary)

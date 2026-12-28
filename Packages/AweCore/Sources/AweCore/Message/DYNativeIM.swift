@@ -177,7 +177,7 @@ struct DYIMMessage: Equatable, Identifiable {
             // 末尾的 {{1}} 是 App 里放按钮的位置
             let t = ((o["text"] as? String) ?? (o["tips"] as? String) ?? (o["hint_content"] as? String) ?? "")
                 .replacingOccurrences(of: #"\s*\{\{\d+\}\}"#, with: "", options: .regularExpression)
-            return .system(t.isEmpty ? "[系统消息]" : t)
+            return .system(t.isEmpty ? L("[系统消息]") : t)
         }
         if type == 7 || awe == 700 || awe == 0, let t = o["text"] as? String { return .text(t) }
         switch awe {
@@ -205,18 +205,18 @@ struct DYIMMessage: Equatable, Identifiable {
             let id = o["itemId"] as? String ?? (o["itemId"] as? NSNumber)?.stringValue ?? ""
             let comment = o["comment"] as? String ?? ""
             return .video(itemID: id, cover: url("cover_url") ?? url("content_thumb"),
-                          title: comment.isEmpty ? (o["aweme_title"] as? String ?? "") : "评论：" + comment,
+                          title: comment.isEmpty ? (o["aweme_title"] as? String ?? "") : L("评论：\(comment)"),
                           author: o["comment_user_name"] as? String ?? "", width: 9, height: 16)
         case 100140:
             let template = ((o["locale_resources"] as? [[String: Any]])?.first?["text"] as? String) ?? ""
             func names(_ key: String) -> String {
                 ((o[key] as? [[String: Any]]) ?? []).compactMap { $0["nickname"] as? String }.joined(separator: "、")
             }
-            guard !template.isEmpty else { return .system("[群通知]") }
+            guard !template.isEmpty else { return .system(L("[群通知]")) }
             return .system(template.replacingOccurrences(of: "{0}", with: names("active_users"))
                 .replacingOccurrences(of: "{1}", with: names("passive_users")))
         default:
-            if type == 15, let hello = o["hello_text"] as? String { return .system("[打招呼] " + hello) }
+            if type == 15, let hello = o["hello_text"] as? String { return .system(L("[打招呼] \(hello)")) }
             if type == 15, let hint = o["hint_text"] as? String, !hint.isEmpty { return .system(hint) }
             if let id = o["itemId"] as? String ?? (o["itemId"] as? NSNumber)?.stringValue, !id.isEmpty,
                o["content_title"] != nil || o["cover_url"] != nil {
@@ -227,7 +227,8 @@ struct DYIMMessage: Equatable, Identifiable {
             if o["room_id"] != nil {
                 let owner = o["room_owner_name"] as? String ?? ""
                 let title = o["push_detail"] as? String ?? ""
-                return .system("[直播] " + ([owner, title].filter { !$0.isEmpty }.joined(separator: "：")))
+                let detail = [owner, title].filter { !$0.isEmpty }.joined(separator: ": ")
+                return .system(L("[直播] \(detail)"))
             }
             if let d = (o["description"] as? String) ?? (o["push_detail"] as? String), !d.isEmpty { return .system(d) }
             if let t = o["text"] as? String, !t.isEmpty { return .text(t) }
@@ -251,12 +252,12 @@ struct DYIMMessage: Equatable, Identifiable {
     var preview: String {
         switch body {
         case .text(let t): t
-        case .sticker: "[表情]"
-        case .image: "[图片]"
-        case .video(_, _, let title, _, _, _): title.isEmpty ? "[视频]" : "[视频] " + title
-        case .recalled: "[已撤回]"
+        case .sticker: L("[表情]")
+        case .image: L("[图片]")
+        case .video(_, _, let title, _, _, _): title.isEmpty ? L("[视频]") : L("[视频] \(title)")
+        case .recalled: L("[已撤回]")
         case .system(let t): t
-        case .unsupported: "[消息]"
+        case .unsupported: L("[消息]")
         }
     }
 }
@@ -297,11 +298,11 @@ enum DYIMError: LocalizedError {
     case sessionKicked
     var errorDescription: String? {
         switch self {
-        case .noLogin: "未登录抖音"
-        case .badResponse(let s): "消息加载失败（\(s)）"
-        case .rejected(let s): "发送失败（\(s)）"
-        case .unconfirmed: "可能已发送，请查看聊天记录"
-        case .sessionKicked: "登录已失效，请重新登录"
+        case .noLogin: L("未登录抖音")
+        case .badResponse(let s): L("消息加载失败（\(s)）")
+        case .rejected(let s): L("发送失败（\(s)）")
+        case .unconfirmed: L("可能已发送，请查看聊天记录")
+        case .sessionKicked: L("登录已失效，请重新登录")
         }
     }
 }
@@ -393,7 +394,7 @@ final class DYNativeIM {
     private func pageXHR(_ url: String, method: String, body: Data?, accept: String, extra: [String: String] = [:]) async throws -> (Int, Data, [String]) {
         // 优先私信网页（/chat，官方发私信的那一页：IM SDK 已初始化、长连接在线），没有再退到签名页
         let candidates = [DYChatPage.loadedWeb, DouyinBridge.primary?.web].compactMap { $0 }
-        guard let web = candidates.first(where: { $0.url?.host == "www.douyin.com" }) else { throw DYIMError.rejected("网页未就绪") }
+        guard let web = candidates.first(where: { $0.url?.host == "www.douyin.com" }) else { throw DYIMError.rejected(L("网页未就绪")) }
         DYLiveModel.log("DDNATIVEIM page=\(web.url?.path ?? "-")")
         let js = """
         const bin = b => { if (!b) return null; const s = atob(b); const u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; };
@@ -421,7 +422,7 @@ final class DYNativeIM {
         """
         let r = try await web.callAsyncJavaScript(js, arguments: ["url": url, "method": method, "body": body?.base64EncodedString() as Any, "accept": accept, "extra": extra], contentWorld: .page)
         guard let str = r as? String, let d = str.data(using: .utf8),
-              let o = try? JSONSerialization.jsonObject(with: d) as? [String: Any] else { throw DYIMError.badResponse("页面请求无返回") }
+              let o = try? JSONSerialization.jsonObject(with: d) as? [String: Any] else { throw DYIMError.badResponse(L("页面请求无返回")) }
         let status = o["s"] as? Int ?? -1
         let bytes = Data(base64Encoded: o["b"] as? String ?? "") ?? Data()
         let names = o["h"] as? [String] ?? []
@@ -461,7 +462,7 @@ final class DYNativeIM {
         let token = dd?["identity_security_token"] as? String ?? ""
         let did = dd.flatMap { $0["device_id"].map { "\($0)" } } ?? ""
         DYLiveModel.log("DDNATIVEIM identity via=page http=\(http) msg=\(o?["message"] as? String ?? "-") token=\(token.count) did=\(did.count) sdkHeaders=\(names.filter { $0.hasPrefix("bd-") || $0.hasPrefix("x-") }.joined(separator: ","))")
-        guard !token.isEmpty else { throw DYIMError.rejected("身份令牌未下发") }
+        guard !token.isEmpty else { throw DYIMError.rejected(L("身份令牌未下发")) }
         identityCache = (token, did, Date())
         return (token, did)
     }
@@ -716,7 +717,7 @@ final class DYNativeIM {
     private func refresh(_ c: DYIMConversation) async throws -> DYIMConversation {
         let body = try await call(.info, DYPB.field(1, DYPB.field(1, c.id) + DYPB.field(2, c.shortID) + DYPB.field(3, UInt64(c.type))))
         guard let raw = body.data(1), let fresh = Self.conversation(raw), fresh.id == c.id, !fresh.ticket.isEmpty else {
-            throw DYIMError.badResponse("会话信息")
+            throw DYIMError.badResponse(L("会话信息"))
         }
         conversations[c.id] = fresh
         return fresh
@@ -780,7 +781,7 @@ final class DYNativeIM {
     /// 不再靠隐藏网页里模拟右键菜单——会话列表走原生后，网页虚拟列表里常常没有那一行，菜单点不到。
     /// 服务端明确答复 status=0 才算删掉；先不带身份令牌，被拒再带令牌重试一次。
     func deleteConversation(_ conversationID: String) async throws {
-        guard let c = try await conversation(conversationID) else { throw DYIMError.badResponse("找不到会话") }
+        guard let c = try await conversation(conversationID) else { throw DYIMError.badResponse(L("找不到会话")) }
         let payload = DYPB.field(1, c.id) + DYPB.field(2, c.shortID) + DYPB.field(3, UInt64(c.type))
             + DYPB.field(4, c.last?.index ?? 0) + DYPB.field(6, UInt64(max(0, c.badge)))
         do {
@@ -806,7 +807,7 @@ final class DYNativeIM {
 
     /// 刷新会话设置（置顶 / 免打扰 / 角标），保留列表同步带来的最后一条消息
     func freshConversation(_ id: String) async throws -> DYIMConversation {
-        guard let c = try await conversation(id) else { throw DYIMError.badResponse("找不到会话") }
+        guard let c = try await conversation(id) else { throw DYIMError.badResponse(L("找不到会话")) }
         var fresh = try await refresh(c)
         if fresh.last == nil { fresh.last = c.last }
         if fresh.participants.isEmpty { fresh.participants = c.participants }
@@ -818,7 +819,7 @@ final class DYNativeIM {
     /// 置顶 / 免打扰（官方 SetConversationSettingHandler：cmd 921 / v1/conversation/set_setting_info，
     /// SetConversationSettingInfoRequestBody：1 id / 2 short_id / 3 type / 4 set_stick_on_top / 5 set_mute）
     func setConversationSetting(_ id: String, pin: Bool? = nil, mute: Bool? = nil) async throws {
-        guard let c = try await conversation(id) else { throw DYIMError.badResponse("找不到会话") }
+        guard let c = try await conversation(id) else { throw DYIMError.badResponse(L("找不到会话")) }
         var payload = DYPB.field(1, c.id) + DYPB.field(2, c.shortID) + DYPB.field(3, UInt64(c.type))
         if let pin { payload += DYPB.field(4, pin ? 1 : 0) }
         if let mute { payload += DYPB.field(5, mute ? 1 : 0) }
@@ -834,7 +835,7 @@ final class DYNativeIM {
     func markRead(_ id: String, last seen: DYIMMessage?) async throws {
         let c = try await freshConversation(id)
         let last = [seen, c.last].compactMap { $0 }.filter { $0.serverID > 0 }.max { $0.index < $1.index }
-        guard let last, last.index > 0 else { throw DYIMError.badResponse("没有可上报的消息") }
+        guard let last, last.index > 0 else { throw DYIMError.badResponse(L("没有可上报的消息")) }
         var payload = DYPB.field(1, c.id) + DYPB.field(2, c.shortID) + DYPB.field(3, UInt64(c.type))
         payload += DYPB.field(4, last.index) + DYPB.field(5, 0)
         if last.indexV2 > 0 { payload += DYPB.field(7, last.indexV2) }
@@ -847,7 +848,7 @@ final class DYNativeIM {
     /// 删除一条消息（只从自己这边删，官方 sendDeleteMsgRequest：cmd 701 / v1/message/delete，
     /// DeleteMessageRequestBody：1 id / 2 short_id / 3 type / 4 message_id）
     func deleteMessage(_ id: String, serverID: UInt64) async throws {
-        guard serverID > 0, let c = try await conversation(id) else { throw DYIMError.badResponse("找不到会话") }
+        guard serverID > 0, let c = try await conversation(id) else { throw DYIMError.badResponse(L("找不到会话")) }
         let payload = DYPB.field(1, c.id) + DYPB.field(2, c.shortID) + DYPB.field(3, UInt64(c.type)) + DYPB.field(4, serverID)
         _ = try await writeViaPage(.deleteMessage, payload)
         DYLiveModel.log("DDNATIVEIM delete-msg ok")

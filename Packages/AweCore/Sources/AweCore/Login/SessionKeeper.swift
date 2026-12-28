@@ -100,18 +100,18 @@ final class SessionKeeper: NSObject, WKHTTPCookieStoreObserver {
 
     /// 换上导出的那份登录。抖音还认不认由外面读一次资料来看
     func use(_ data: Data) async throws {
-        guard data.count < 1_000_000, var s = try? JSONDecoder().decode(Snapshot.self, from: data) else { throw AweError.failed("无法读取凭据") }
+        guard data.count < 1_000_000, var s = try? JSONDecoder().decode(Snapshot.self, from: data) else { throw AweError.failed(L("无法读取凭据")) }
         // 文件是外面来的，只收抖音自己的那几样
         s.cookies = s.cookies.filter { Self.isDouyin($0["domain"] ?? "") && !($0["value"] ?? "").contains(where: \.isNewline) }
         s.web = s.web.filter { $0.key.hasPrefix("security-sdk/") }
-        guard s.cookies.contains(where: { $0["name"] == "sessionid" && !($0["value"] ?? "").isEmpty }), let clean = try? JSONEncoder().encode(s) else { throw AweError.failed("无法读取凭据") }
+        guard s.cookies.contains(where: { $0["name"] == "sessionid" && !($0["value"] ?? "").isEmpty }), let clean = try? JSONEncoder().encode(s) else { throw AweError.failed(L("无法读取凭据")) }
         isOurs = true
         defer { Task { try? await Task.sleep(for: .seconds(2)); isOurs = false } }
         DYCookieJar.dropNativeSession(reason: "import")
         await apply(s)
         Vault.write(clean)
         DYLiveModel.log("DDSESSION 导入\(last == nil ? "失败" : "成功")")
-        guard last != nil else { throw AweError.failed("导入失败，请重试") }
+        guard last != nil else { throw AweError.failed(L("导入失败，请重试")) }
     }
 
     private func apply(_ s: Snapshot) async {

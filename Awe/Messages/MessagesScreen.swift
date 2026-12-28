@@ -60,7 +60,7 @@ struct MessagesScreen: View {
         } else if Inbox.shared.hasLoaded { ContentUnavailableView("暂无私信", systemImage: "bubble") } else { ProgressView() }
     }
 
-    private func entry(_ title: String, _ symbol: String, _ count: Int, _ open: @escaping () -> Void) -> some View {
+    private func entry(_ title: LocalizedStringKey, _ symbol: String, _ count: Int, _ open: @escaping () -> Void) -> some View {
         Button(action: open) {
             HStack(spacing: 12) {
                 Image(systemName: symbol).font(.system(size: 21, weight: .medium)).frame(width: 52, height: 52).background(.primary.opacity(0.08), in: .circle)
@@ -161,13 +161,13 @@ private struct ConversationRow: View {
         .listRowBackground(pinnedBackground)
         .swipeActions(edge: .leading, allowsFullSwipe: true) {
             if !c.isStranger {
-                Button(c.isPinned ? "取消置顶" : "置顶", systemImage: c.isPinned ? "pin.slash" : "pin") { act { try await Inbox.shared.setPinned(c, !c.isPinned) } }.tint(.gray)
+                Button(c.isPinned ? String(localized: "取消置顶") : String(localized: "置顶"), systemImage: c.isPinned ? "pin.slash" : "pin") { act { try await Inbox.shared.setPinned(c, !c.isPinned) } }.tint(.gray)
             }
         }
         .swipeActions(edge: .trailing, allowsFullSwipe: false) {
             Button("删除", systemImage: "trash") { asksDelete = true }.tint(.red)
             if !c.isStranger {
-                Button(c.isMuted ? "取消免打扰" : "免打扰", systemImage: c.isMuted ? "bell" : "bell.slash") { act { try await Inbox.shared.setMuted(c, !c.isMuted) } }.tint(.gray)
+                Button(c.isMuted ? String(localized: "取消免打扰") : String(localized: "免打扰"), systemImage: c.isMuted ? "bell" : "bell.slash") { act { try await Inbox.shared.setMuted(c, !c.isMuted) } }.tint(.gray)
             }
         }
         .confirmationDialog("删除会话？", isPresented: $asksDelete, titleVisibility: .visible) {

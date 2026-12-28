@@ -1,7 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // 直播间网页里跑的脚本，照抖多原样
+import Foundation
 
 enum DYLiveScripts {
+    /// 脚本里给用户看的提示由 Swift 侧本地化后以 JS 字符串字面量嵌入
+    private static func lit(_ s: String) -> String {
+        (try? JSONEncoder().encode(s)).flatMap { String(data: $0, encoding: .utf8) } ?? "\"\""
+    }
     /// 截网页收到的弹幕原始数据（WebSocket 帧、im/fetch 回包）
     static let hook = #"""
     (() => {
@@ -52,7 +57,15 @@ enum DYLiveScripts {
     """#
 
     /// 在官方编辑器里提交发言，等平台确认，不重试
-    static let send = #"""
+    static var send: String {
+        let loading = lit(L("评论区连接中，请等待输入框加载完成"))
+        let disabled = lit(L("直播间暂不能发言，请查看官网限制提示"))
+        let busy = lit(L("上一条直播发言仍在确认中，请勿重复提交"))
+        let rejected = lit(L("直播平台拒绝了发言"))
+        let unconfirmed = lit(L("未收到直播平台确认，请先查看聊天记录，勿连续重发"))
+        let composeRejected = lit(L("官网编辑器未接受输入，内容已保留"))
+        let composeMismatch = lit(L("官网输入内容未同步，已取消提交"))
+        return #"""
     return await (async () => {
       const box = document.querySelector('[data-e2e="live-chatting"] [contenteditable="true"], textarea, [contenteditable="true"]');
       // 失败时把页面上的限制提示一起带回去：登录墙 / 禁言 / 需要验证，光看状态码分不清
@@ -62,9 +75,9 @@ enum DYLiveScripts {
         return m ? m[0] : null;
       };
       const fail = (state, message) => JSON.stringify({ state, message, hint: hint() });
-      if (!box) return fail('loading', '评论区连接中，请等待输入框加载完成');
-      if (box.disabled || box.readOnly || box.getAttribute('aria-disabled') === 'true') return fail('disabled', '直播间暂不能发言，请查看官网限制提示');
-      if (window.__ddLiveSending) return fail('busy', '上一条直播发言仍在确认中，请勿重复提交');
+      if (!box) return fail('loading', \#(loading));
+      if (box.disabled || box.readOnly || box.getAttribute('aria-disabled') === 'true') return fail('disabled', \#(disabled));
+      if (window.__ddLiveSending) return fail('busy', \#(busy));
       window.__ddLiveSending = true;
       let resolveAck, finished = false;
       const ack = new Promise(resolve => { resolveAck = resolve; });
@@ -77,7 +90,7 @@ enum DYLiveScripts {
         if (http === 200 && d.status_code === 0 && messageID) {
           finish({ state: 'sent', code: 0, messageID: String(messageID) });
         } else if (typeof d.status_code === 'number' && d.status_code !== 0) {
-          finish({ state: 'rejected', code: d.status_code, message: data.prompts || data.message || d.status_msg || '直播平台拒绝了发言' });
+          finish({ state: 'rejected', code: d.status_code, message: data.prompts || data.message || d.status_msg || \#(rejected) });
         }
       };
       const oldSend = XMLHttpRequest.prototype.send, oldFetch = window.fetch;
@@ -92,7 +105,7 @@ enum DYLiveScripts {
       }
       XMLHttpRequest.prototype.send = observeSend;
       window.fetch = observeFetch;
-      const timer = setTimeout(() => finish({ state: 'unconfirmed', message: '未收到直播平台确认，请先查看聊天记录，勿连续重发' }), 10000);
+      const timer = setTimeout(() => finish({ state: 'unconfirmed', message: \#(unconfirmed) }), 10000);
       try {
         box.focus();
         if (box.tagName === 'TEXTAREA') {
@@ -103,16 +116,16 @@ enum DYLiveScripts {
           // Slate/EditorKit 必须走原生编辑事务；修改 innerText 不会同步官网编辑器模型。
           const range = document.createRange(); range.selectNodeContents(box);
           const selection = getSelection(); selection.removeAllRanges(); selection.addRange(range);
-          if (!document.execCommand('insertText', false, text)) return fail('compose-error', '官网编辑器未接受输入，内容已保留');
+          if (!document.execCommand('insertText', false, text)) return fail('compose-error', \#(composeRejected));
         }
         await new Promise(resolve => setTimeout(resolve, 300));
         const actual = (box.tagName === 'TEXTAREA' ? box.value : box.innerText) || '';
         // [表情] 代码官网编辑器可能换成图片节点（innerText 里就没有了）：比的时候两边都去掉表情代码
         const plain = s => s.replace(/\u200b/g, '').replace(/\[[^\[\]]{1,12}\]/g, '').replace(/\s+/g, '');
-        if (plain(actual) !== plain(text)) return fail('compose-error', '官网输入内容未同步，已取消提交');
+        if (plain(actual) !== plain(text)) return fail('compose-error', \#(composeMismatch));
         const button = [...document.querySelectorAll('[class*="send"], button')].find(b => /发送/.test(b.innerText || '') || /send-btn|sendBtn|send_btn/i.test(String(b.className)));
         if (button && box.getAttribute('data-slate-editor') !== 'true') {
-          if (button.disabled || button.getAttribute('aria-disabled') === 'true') return fail('disabled', '直播间暂不能发言，请查看官网限制提示');
+          if (button.disabled || button.getAttribute('aria-disabled') === 'true')           return fail('disabled', \#(disabled));
           button.click();
         } else {
           // 已在真实官网验证：该编辑器无发送按钮，Enter 会走官网签名与业务请求。
@@ -127,6 +140,7 @@ enum DYLiveScripts {
       }
     })();
     """#
+    }
 
     /// 点官方的点赞层，等平台回包
     static let like = #"""

@@ -24,7 +24,7 @@ struct DanmakuSwitch: View {
         .animation(.smooth(duration: 0.2), value: isOn)
         .popover(isPresented: $showsOptions) { options }
         .accessibilityLabel("弹幕")
-        .accessibilityValue(isOn ? "开" : "关")
+        .accessibilityValue(isOn ? String(localized: "开") : String(localized: "关"))
     }
 
     private var options: some View {
@@ -128,7 +128,7 @@ private struct DanmakuColors: View {
 
 /// 底下那条玻璃变成的输入框。发出去的弹幕落在按下发送的那一秒
 struct DanmakuBar: View {
-    var placeholder = "发条弹幕"
+    var placeholder = String(localized: "发条弹幕")
     /// 发出去；抛错时文字留着
     let send: (String) async throws -> Void
     let close: () -> Void
@@ -144,7 +144,7 @@ struct DanmakuBar: View {
             HStack(alignment: .bottom, spacing: 0) {
                 EmoticonField(draft: draft, placeholder: placeholder, maxLines: 3, submit: submit)
                     .padding(.leading, 20).padding(.vertical, 16)
-                Button(showsEmoticons ? "键盘" : "表情", systemImage: showsEmoticons ? "keyboard" : "face.smiling") { toggle() }
+                Button(showsEmoticons ? String(localized: "键盘") : String(localized: "表情"), systemImage: showsEmoticons ? "keyboard" : "face.smiling") { toggle() }
                     .labelStyle(.iconOnly).font(.system(size: 20)).foregroundStyle(.white.opacity(0.7)).buttonStyle(.plain)
                     .contentTransition(.symbolEffect(.replace))
                     .frame(width: 46, height: 54).contentShape(.rect)
