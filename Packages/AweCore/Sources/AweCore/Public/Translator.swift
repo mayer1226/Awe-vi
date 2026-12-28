@@ -151,7 +151,7 @@ public final class Translator {
 
     private static func base(_ code: String) -> String { code.lowercased().split(separator: "-").first.map(String.init) ?? code }
 
-    nonisolated(unsafe) private static let emoticon = /\[[^\[\]\s]{1,8}\]/
+    nonisolated(unsafe) private static let emoticon = #/\[[^\[\]\s]{1,8}\]/#
 
     /// 抖音表情 [捂脸] 翻出来会变形：先摘出来，译完接在后面
     private static func split(_ s: String) -> (String, [String]) {
