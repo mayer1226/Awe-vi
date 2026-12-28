@@ -338,7 +338,6 @@ private struct PanelCaption: View {
             TranslatedText(text, kind: .title).font(.subheadline).padding(.top, 2)
         }
         .contextMenu { TranslateButton(text: text, kind: .title) }
-        }
     }
 }
 
