@@ -234,6 +234,7 @@ struct PostPanel: View {
                 }
                 .font(.system(size: 13)).foregroundStyle(.secondary).lineLimit(1)
                 if !c.text.isEmpty { RichText(c.text).font(.system(size: 15)).fixedSize(horizontal: false, vertical: true) }
+                if !c.text.isEmpty { TranslatedText(c.text, kind: .comment).font(.system(size: 14)) }
                 if !c.pictures.isEmpty {
                     HStack(spacing: 6) {
                         ForEach(c.pictures, id: \.self) { p in
@@ -278,6 +279,7 @@ struct PostPanel: View {
         .accessibilityAction(named: "回复") { reply(to: c, in: thread) }
         .contextMenu {
             Button("拷贝", systemImage: "doc.on.doc") { UIPasteboard.general.string = c.text }
+            if !c.text.isEmpty { TranslateButton(text: c.text, kind: .comment) }
             Button("回复", systemImage: "arrowshape.turn.up.left") { reply(to: c, in: thread) }
             if client.isMine(c) { Button("删除", systemImage: "trash", role: .destructive) { model.delete(c, router: router) } }
         }
@@ -333,6 +335,9 @@ private struct PanelCaption: View {
                     .font(.subheadline.weight(.medium)).foregroundStyle(.secondary).buttonStyle(.plain)
                     .frame(minHeight: 32).contentShape(.rect)
             }
+            TranslatedText(text, kind: .title).font(.subheadline).padding(.top, 2)
+        }
+        .contextMenu { TranslateButton(text: text, kind: .title) }
         }
     }
 }

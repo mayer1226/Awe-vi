@@ -2410,6 +2410,76 @@
           }
         }
       }
+    },
+    "使用 Google 翻译，要翻译的文字会发送给 Google。关掉的项目可以在长按菜单里单独翻译。": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dùng Google Dịch; văn bản cần dịch sẽ được gửi tới Google. Mục đã tắt vẫn có thể dịch riêng từng nội dung trong menu nhấn giữ."
+          }
+        }
+      }
+    },
+    "翻译": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dịch"
+          }
+        }
+      }
+    },
+    "翻译弹幕": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dịch bình luận bay"
+          }
+        }
+      }
+    },
+    "翻译成": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dịch sang"
+          }
+        }
+      }
+    },
+    "翻译视频标题": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dịch tiêu đề video"
+          }
+        }
+      }
+    },
+    "翻译评论": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dịch bình luận"
+          }
+        }
+      }
+    },
+    "隐藏译文": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ẩn bản dịch"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

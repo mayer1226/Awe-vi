@@ -23,6 +23,7 @@ struct SettingsScreen: View {
                     picker("蜂窝网络", $cellular) { QualityPreference[cellular: true] = $0 }
                 }
                 danmaku
+                translation
                 Section("存储") {
                     LabeledContent("缓存", value: cache.map { Int64($0).formatted(.byteCount(style: .file)) } ?? "–")
                     Button("清除缓存") {
@@ -56,6 +57,24 @@ struct SettingsScreen: View {
         .navigationTitle("设置")
         .navigationBarTitleDisplayMode(.inline)
         .task { await measure() }
+    }
+
+    @ViewBuilder private var translation: some View {
+        @Bindable var t = Translator.shared
+        Section {
+            Picker("翻译成", selection: $t.target) {
+                ForEach(Translator.languages, id: \.self) { code in
+                    Text(Locale.current.localizedString(forIdentifier: code) ?? code).tag(code)
+                }
+            }
+            Toggle("翻译视频标题", isOn: $t.translatesTitles).tint(.green)
+            Toggle("翻译评论", isOn: $t.translatesComments).tint(.green)
+            Toggle("翻译弹幕", isOn: $t.translatesDanmaku).tint(.green)
+        } header: {
+            Text("翻译")
+        } footer: {
+            Text("使用 Google 翻译，要翻译的文字会发送给 Google。关掉的项目可以在长按菜单里单独翻译。")
+        }
     }
 
     @ViewBuilder private var danmaku: some View {

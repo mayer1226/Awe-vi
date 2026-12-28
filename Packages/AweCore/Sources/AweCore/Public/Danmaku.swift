@@ -121,7 +121,12 @@ final class DanmakuTrack {
                 // 一段里太多时服务端会截断，从实际给到的地方接着要，但至少往前走 5 秒
                 let reached = got.last.map { max(min($0.offset + 0.5, to), min(from + 5, to)) } ?? to
                 cover(from...max(reached, from))
-                let known = Set(items.map(\.id)), fresh = got.filter { !known.contains($0.id) }
+                let known = Set(items.map(\.id))
+                var fresh = got.filter { !known.contains($0.id) }
+                if Translator.shared.translatesDanmaku, !fresh.isEmpty {
+                    let tr = await Translator.shared.translate(lines: fresh.map(\.text))
+                    fresh = zip(fresh, tr).map { d, t in t.map { DYDanmaku(id: d.id, text: $0, offset: d.offset) } ?? d }
+                }
                 if !fresh.isEmpty { items += fresh }
                 DYLiveModel.log("DDDM \(id) \(Int(from))-\(Int(reached))s/\(Int(length)) +\(fresh.count) total=\(items.count)")
             } catch {

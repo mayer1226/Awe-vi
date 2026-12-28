@@ -272,16 +272,26 @@ struct CaptionText: View {
     @State private var whole: CGFloat = 0
 
     var body: some View {
-        OverlayText(post.words)
-            .lineLimit(isOpen ? 14 : post.isGallery ? 2 : 4)
+        lines(full: false)
             .onGeometryChange(for: CGRect.self) { $0.frame(in: .named("watch")) } action: { shown = $0; update() }
             .background(alignment: .top) {
-                OverlayText(post.words).fixedSize(horizontal: false, vertical: true).hidden()
+                lines(full: true).fixedSize(horizontal: false, vertical: true).hidden()
                     .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { whole = $0; update() }
             }
             .allowsHitTesting(false)
             .onChange(of: isOpen) { update() }
             .onDisappear { hit = .zero }
+    }
+
+    /// 原文，下面接译文（开着翻译且原文不是目标语言时）
+    private func lines(full: Bool) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            OverlayText(post.words).lineLimit(full ? nil : isOpen ? 14 : post.isGallery ? 2 : 4)
+            TranslatedText(post.words, kind: .title, style: AnyShapeStyle(Color.white.opacity(0.85))).font(.footnote)
+                .shadow(color: .black.opacity(0.45), radius: 1.5).shadow(color: .black.opacity(0.4), radius: 8)
+                .lineLimit(full ? nil : isOpen ? 14 : 2)
+                .frame(maxWidth: .infinity, alignment: .leading)
+        }
     }
 
     private func update() { hit = isOpen || whole > shown.height + 2 ? shown : .zero }
