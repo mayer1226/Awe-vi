@@ -2,7 +2,7 @@ name: build
 
 on:
   push:
-    branches: [main]
+    branches: [main, i18n-vi]
     tags: ["v*"]
     paths-ignore: ["**.md", ".github/ISSUE_TEMPLATE/**", "docs/**"]
   pull_request:
