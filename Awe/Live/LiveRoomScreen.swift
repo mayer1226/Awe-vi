@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
+import AVFoundation
 import AweCore
 import SwiftUI
 
@@ -260,6 +261,7 @@ private struct LivePage: View {
                 .glassEffect(.regular, in: .circle)
         }
         .foregroundStyle(.white)
+        .holdsTaps()
     }
 
     private var host: some View {
@@ -348,6 +350,7 @@ private struct LivePage: View {
                 .transition(.blurReplace)
             } }
             .avoidsCamera()
+            .holdsTaps()
         }
     }
 
@@ -366,6 +369,7 @@ private struct LivePage: View {
             }
             .modifier(Round())
         }
+        .holdsTaps()
     }
 
     private struct Round: ViewModifier {
@@ -400,9 +404,16 @@ private struct LivePage: View {
     }
 }
 
+private extension View {
+    /// 按钮点偏一点，或者连点时按钮正忙，这一下会漏到画面上变成清屏，按钮就全没了。垫一层接住
+    func holdsTaps() -> some View {
+        background { Color.clear.contentShape(.rect).onTapGesture {}.padding(EdgeInsets(top: -8, leading: -12, bottom: -24, trailing: -12)) }
+    }
+}
+
 private struct LiveCanvas: UIViewRepresentable {
     let layer: CALayer
-    func makeUIView(context: Context) -> Host { let v = Host(); v.hosted = layer; v.layer.addSublayer(layer); v.isUserInteractionEnabled = false; return v }
+    func makeUIView(context: Context) -> Host { let v = Host(); v.hosted = layer; (layer as? AVSampleBufferDisplayLayer)?.videoGravity = .resizeAspectFill; v.layer.addSublayer(layer); v.isUserInteractionEnabled = false; return v }
     func updateUIView(_ v: Host, context: Context) {}
 
     final class Host: UIView {

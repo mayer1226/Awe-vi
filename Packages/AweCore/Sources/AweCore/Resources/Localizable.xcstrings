@@ -1820,6 +1820,26 @@
           }
         }
       }
+    },
+    "区号切换失败，请重试": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đổi mã vùng không thành công, vui lòng thử lại"
+          }
+        }
+      }
+    },
+    "推荐没有返回内容": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đề xuất không trả về nội dung"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

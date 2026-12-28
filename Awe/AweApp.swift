@@ -4,6 +4,7 @@ import SwiftUI
 
 @main
 struct AweApp: App {
+    @UIApplicationDelegateAdaptor(AweAppDelegate.self) private var appDelegate
     @State private var client = AweClient.shared
     @State private var router = Router()
 
@@ -92,6 +93,7 @@ final class Router {
     @ObservationIgnored var loginHosts: [UUID] = []
     /// 评论、赞这些互动消息的未读数
     var unread = 0
+    func countNotices() async { if let n = await AweClient.shared.unreadNotices() { unread = n } }
     /// 消息按钮上的角标，设置里可以关掉
     var allUnread: Int { hidesBadge ? 0 : unread + Inbox.shared.unread }
     var hidesBadge = UserDefaults.standard.bool(forKey: "badge.hidden") { didSet { UserDefaults.standard.set(hidesBadge, forKey: "badge.hidden") } }
@@ -172,7 +174,7 @@ struct RootView: View {
             await Updater.shared.peek()
         }
         .task(id: "\(client.generation)|\(client.session)") {
-            router.unread = await client.unreadNotices()
+            await router.countNotices()
             // 刚启动先让视频出来
             try? await Task.sleep(for: .seconds(3))
             Emoticons.shared.loadIfNeeded()

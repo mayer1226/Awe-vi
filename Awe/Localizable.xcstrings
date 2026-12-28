@@ -2480,6 +2480,146 @@
           }
         }
       }
+    },
+    "App 以竖屏短视频为主，不按账号推荐。\nWeb 登录后按账号推荐，横屏长视频较多。": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App chủ yếu là video ngắn dọc, không đề xuất theo tài khoản.\nWeb đề xuất theo tài khoản sau khi đăng nhập, có nhiều video dài ngang hơn."
+          }
+        }
+      }
+    },
+    "全屏观看": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xem toàn màn hình"
+          }
+        }
+      }
+    },
+    "切换频道": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chuyển kênh"
+          }
+        }
+      }
+    },
+    "区号 %@ %@": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mã vùng %1$@ %2$@"
+          }
+        }
+      }
+    },
+    "双指张开": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hai ngón mở rộng"
+          }
+        }
+      }
+    },
+    "国家、地区或区号": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quốc gia, khu vực hoặc mã vùng"
+          }
+        }
+      }
+    },
+    "左右滑动": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vuốt trái phải"
+          }
+        }
+      }
+    },
+    "快速上手": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Làm quen nhanh"
+          }
+        }
+      }
+    },
+    "推荐来源": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nguồn đề xuất"
+          }
+        }
+      }
+    },
+    "清屏，只看画面": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chế độ xem sạch, chỉ xem hình"
+          }
+        }
+      }
+    },
+    "知道了": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã hiểu"
+          }
+        }
+      }
+    },
+    "自动连播": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tự động phát tiếp"
+          }
+        }
+      }
+    },
+    "退出全屏": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thoát toàn màn hình"
+          }
+        }
+      }
+    },
+    "选择区号": {
+      "localizations": {
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chọn mã vùng"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
